@@ -39,4 +39,4 @@ Open `index.html` in a browser, or serve the folder (e.g. `npx serve .` or `pyth
 
 ## Deploy
 
-Live at <https://kurt-israel-e-portfolio.vercel.app/>. Vercel deploys the `main` branch as a static site: no build step, the repository root is served as is, and `404.html` is its not-found page (so that page links to its CSS and favicon from the root).
+Live at <https://kurtisraelmadiano.vercel.app/>. Vercel deploys the `main` branch as a static site: no build step, the repository root is served as is, and `404.html` is its not-found page (so that page links to its CSS and favicon from the root).
