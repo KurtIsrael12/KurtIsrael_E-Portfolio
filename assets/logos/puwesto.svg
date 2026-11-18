@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="PUWESTO">
+  <rect width="48" height="48" fill="#0B44B5" />
+  <path d="M8 13h32v4.6c-2.6 2.7-5.3 2.7-8 0-2.6 2.7-5.3 2.7-8 0-2.6 2.7-5.3 2.7-8 0-2.6 2.7-5.3 2.7-8 0z" fill="#F7931E" />
+  <g fill="none" stroke="#F7931E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19v18M36 19v18M11 24.5h26" />
+  </g>
+  <rect x="16" y="26.5" width="16" height="10.5" rx="1" fill="#F7931E" />
+  <rect x="20" y="30" width="8" height="7" rx="0.6" fill="#0B44B5" />
+</svg>

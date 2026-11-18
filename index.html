@@ -2,197 +2,559 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kurt Israel Madiano — Software Developer</title>
-  <meta name="description" content="Software developer in Butuan City, Philippines. Builds small, real web apps — a sign-language game, a campus marketplace, a stall-booking map — mostly in TypeScript, React and Next.js.">
-  <link rel="canonical" href="https://kurtisrael12.github.io/KurtIsrael_E-Portfolio/">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0f1115">
+  <title>Kurt Israel Madiano — Web Developer &amp; Cybersecurity</title>
+  <meta name="description" content="Web developer with a security focus in Butuan City, Philippines. Builds and secures web apps in TypeScript, React and Next.js: a stall-booking map, a faculty finder, a campus marketplace and a sign-language game.">
+  <link rel="canonical" href="https://kurt-israel-e-portfolio.vercel.app/">
 
-  <meta property="og:title" content="Kurt Israel Madiano — Software Developer">
-  <meta property="og:description" content="Software developer in Butuan City, Philippines. Builds small, real web apps in TypeScript, React and Next.js.">
+  <meta property="og:title" content="Kurt Israel Madiano — Web Developer &amp; Cybersecurity">
+  <meta property="og:description" content="Web developer with a security focus in Butuan City, Philippines. Builds and secures web apps in TypeScript, React and Next.js.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kurtisrael12.github.io/KurtIsrael_E-Portfolio/">
-  <meta property="og:image" content="https://kurtisrael12.github.io/KurtIsrael_E-Portfolio/assets/og-image.png">
+  <meta property="og:url" content="https://kurt-israel-e-portfolio.vercel.app/">
+  <meta property="og:image" content="https://kurt-israel-e-portfolio.vercel.app/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kurt Israel Madiano — Software Developer">
-  <meta name="twitter:description" content="Software developer in Butuan City, Philippines. Builds small, real web apps in TypeScript, React and Next.js.">
-  <meta name="twitter:image" content="https://kurtisrael12.github.io/KurtIsrael_E-Portfolio/assets/og-image.png">
+  <meta name="twitter:title" content="Kurt Israel Madiano — Web Developer &amp; Cybersecurity">
+  <meta name="twitter:description" content="Web developer with a security focus in Butuan City, Philippines. Builds and secures web apps in TypeScript, React and Next.js.">
+  <meta name="twitter:image" content="https://kurt-israel-e-portfolio.vercel.app/assets/og-image.png">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a class="nav-name" href="#main">Kurt Israel Madiano</a>
       <ul class="nav-links">
-        <li><a href="#projects">Projects</a></li>
+        <li><a href="#sites">Sites</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#security">Security</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <section id="hero" class="hero fade-up">
-      <img src="assets/kurt.webp" alt="Kurt Israel Madiano" class="hero-photo" width="88" height="88">
-      <h1>Kurt Israel Madiano</h1>
-      <p class="role">Software Developer</p>
-      <p class="lede">I build small, real web apps — a sign-language game, a campus marketplace, a stall-booking map — mostly in TypeScript, React and Next.js. Open to developer roles.</p>
-      <p class="location">Butuan City, Philippines</p>
-      <ul class="hero-links">
-        <li>
-          <a href="https://github.com/KurtIsrael12" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            <span>GitHub</span>
+    <section class="hero">
+      <div class="hero-text">
+        <img src="assets/kurt.webp" alt="" class="hero-photo" width="88" height="88">
+        <h1 class="hero-name"><span class="line"><span>Kurt Israel</span></span> <span class="line"><span>Madiano</span></span></h1>
+        <ul class="role-tags">
+          <li class="tag tag--web"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Web developer</li>
+          <li class="tag tag--sec"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.3-5 6.5-3-1.2-5-3.5-5-6.5V3.6z"/><path d="M5.9 8.1l1.5 1.5 2.8-3"/></g></svg>Cybersecurity</li>
+        </ul>
+        <p class="lede">I build web apps for my campus and local clients in TypeScript, React and Next.js, and I secure what I ship: access rules in the database, a strict Content-Security-Policy, a written review of every finding.</p>
+        <ul class="hero-facts">
+          <li>Butuan City, Philippines</li>
+          <li>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="10.2" r="3.6"/><path d="M5.6 2 8 6.4 10.4 2"/></g></svg>
+            <a href="#competitions">1st runner-up, DAUG CTF 2025 and 2026</a>
+          </li>
+        </ul>
+        <ul class="hero-links">
+          <li>
+            <a class="btn btn--primary" href="mailto:madianokurt3@gmail.com">
+              <span>Email me</span>
+              <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="btn" href="https://github.com/KurtIsrael12" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="btn" href="https://www.linkedin.com/in/kurtmadiano" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M0 1.14C0 .51.53 0 1.19 0h13.62C15.47 0 16 .51 16 1.14v13.72c0 .63-.53 1.14-1.19 1.14H1.19C.53 16 0 15.49 0 14.86V1.14ZM4.94 13.5V6.17H2.42v7.33h2.52ZM3.68 5.15c.88 0 1.43-.58 1.43-1.31-.02-.74-.55-1.31-1.41-1.31-.86 0-1.43.57-1.43 1.31 0 .73.55 1.31 1.39 1.31h.02ZM8.52 13.5V9.4c0-.22.02-.44.08-.6.17-.44.57-.9 1.24-.9.87 0 1.22.67 1.22 1.64v4h2.52V9.24c0-2.37-1.25-3.47-2.92-3.47-1.36 0-1.95.77-2.29 1.3h.02V6.17H6.1c.03.72 0 7.33 0 7.33h2.42Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="btn" href="assets/KurtIsrael_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.8h5.2L12.4 5v9.2H4z"/><path d="M9 2v3.2h3.2M6.2 8.4h3.6M6.2 11h3.6"/></g></svg>
+              <span>Résumé</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="wall" id="sites">
+        <span class="sheet sheet--a" aria-hidden="true"></span>
+        <span class="sheet sheet--b" aria-hidden="true"></span>
+        <div class="tray">
+          <div class="tray-head">
+            <h2>Sites I've built</h2>
+            <p>Each logo opens the live site.</p>
+          </div>
+          <ul class="tiles">
+            <li>
+              <a class="tile" href="https://puwesto-csu.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/puwesto.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">PUWESTO</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://find-ccis.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/find.png" alt="" width="96" height="96"></span>
+                <span class="tile-name">FIND</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://carsucomits-six.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/carsucomits.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">CarSUComits</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://senyasi.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/senyasi.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">SENYASI</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://abaysl-app.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/abay-app.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">ABAY app</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://abay-sl.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/abay-web.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">ABAY website</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://kidneydemo.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/kidney.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">K.I.D.N.E.Y.</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://robec-website.vercel.app" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/robec.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">RobEC</span>
+              </a>
+            </li>
+            <li>
+              <a class="tile" href="https://atongani.com" target="_blank" rel="noopener noreferrer">
+                <span class="tile-art"><img class="tile-icon" src="assets/logos/atongani.svg" alt="" width="96" height="96"></span>
+                <span class="tile-name">AtongAni</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <h2>Work</h2>
+      <p class="section-intro">What each site does, what it is built with, and how it is protected.</p>
+
+      <ul class="projects">
+        <li class="project project--puwesto project--wide">
+          <a class="poster" href="https://puwesto-csu.vercel.app" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/puwesto.svg" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/puwesto.svg" alt="PUWESTO" width="96" height="96">
+            <span class="poster-url">puwesto-csu.vercel.app</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
+          <div class="project-body">
+            <h3>PUWESTO</h3>
+            <p class="project-role">Author</p>
+            <p class="project-desc">Stall booking and a live campus map for CSU Main events. Vendors reserve a mapped stall before the event, organisers approve or reject in one place, and students browse the map to see who is selling what and where. Built for CSC 107 Software Engineering 2.</p>
+            <dl class="facts">
+              <div class="fact fact--security">
+                <dt>Security</dt>
+                <dd>Postgres row-level security is the access boundary, every page carries a nonce-based Content-Security-Policy, and organiser actions go to an append-only log. The security review closed a stored XSS through <span class="nowrap">JSON-LD</span>, an open redirect and CSV formula injection.</dd>
+              </div>
+              <div class="fact fact--stack">
+                <dt>Stack</dt>
+                <dd><ul class="chips"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>MapLibre GL</li></ul></dd>
+              </div>
+            </dl>
+          </div>
         </li>
-        <li>
-          <a href="https://www.linkedin.com/in/kurtmadiano" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 1.14C0 .51.53 0 1.19 0h13.62C15.47 0 16 .51 16 1.14v13.72c0 .63-.53 1.14-1.19 1.14H1.19C.53 16 0 15.49 0 14.86V1.14ZM4.94 13.5V6.17H2.42v7.33h2.52ZM3.68 5.15c.88 0 1.43-.58 1.43-1.31-.02-.74-.55-1.31-1.41-1.31-.86 0-1.43.57-1.43 1.31 0 .73.55 1.31 1.39 1.31h.02ZM8.52 13.5V9.4c0-.22.02-.44.08-.6.17-.44.57-.9 1.24-.9.87 0 1.22.67 1.22 1.64v4h2.52V9.24c0-2.37-1.25-3.47-2.92-3.47-1.36 0-1.95.77-2.29 1.3h.02V6.17H6.1c.03.72 0 7.33 0 7.33h2.42Z"/></svg>
-            <span>LinkedIn</span>
+
+        <li class="project project--find">
+          <a class="poster" href="https://find-ccis.vercel.app" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/find.png" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/find.png" alt="FIND" width="96" height="96">
+            <span class="poster-url">find-ccis.vercel.app</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
+          <div class="project-body">
+            <h3>FIND</h3>
+            <p class="project-role">Author</p>
+            <p class="project-desc">Faculty Information &amp; Navigate Direction. Search a CCIS professor at CSU Main and get their office, office hours, numbered directions and a floor plan with the door lit up. It is an information system, not a tracker: a status comes from the published schedule or the professor's own post, and every badge says which.</p>
+            <dl class="facts">
+              <div class="fact fact--security">
+                <dt>Security</dt>
+                <dd>Passwords hashed with scrypt, opaque server-side sessions, rate-limited sign-in, validated writes and parameterised queries, a per-page CSP nonce, HSTS, and an audit log of every write to faculty data. Authorization is checked inside the services, so a hand-crafted request gets the same 403.</dd>
+              </div>
+              <div class="fact fact--stack">
+                <dt>Stack</dt>
+                <dd><ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind 4</li><li>SQLite (libSQL)</li><li>zod</li></ul></dd>
+              </div>
+            </dl>
+          </div>
         </li>
-        <li>
-          <a href="mailto:madianokurt@gmail.com" aria-label="Email">
-            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Zm.5 1.2V12h12V4.2L8 8.6 2 4.2Zm.46-.2L8 7.4l5.04-3.4H1.96Z"/></svg>
-            <span>Email</span>
+
+        <li class="project project--carsucomits">
+          <a class="poster" href="https://carsucomits-six.vercel.app" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/carsucomits.svg" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/carsucomits.svg" alt="CarSUComits" width="96" height="96">
+            <span class="poster-url">carsucomits-six.vercel.app</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
+          <div class="project-body">
+            <h3>CarSUComits</h3>
+            <p class="project-role">Author, <a href="https://github.com/Lix-seri/carsucomits" target="_blank" rel="noopener noreferrer">code on GitHub</a></p>
+            <p class="project-desc">A commission marketplace for CSU Main students: post a paid task, hire a classmate, and rate each other after delivery. Sign-up is limited to university email addresses.</p>
+            <dl class="facts">
+              <div class="fact fact--security">
+                <dt>Security</dt>
+                <dd>Two-factor sign-in with TOTP and backup codes, a 15-minute lockout after five failed attempts, bcrypt passwords, signed sessions re-checked against the database on every request, and an audit log for logins and moderation.</dd>
+              </div>
+              <div class="fact fact--stack">
+                <dt>Stack</dt>
+                <dd><ul class="chips"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind</li><li>Prisma</li><li>PostgreSQL</li></ul></dd>
+              </div>
+            </dl>
+          </div>
         </li>
-        <li>
-          <a href="assets/KurtIsrael_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
+
+        <li class="project project--senyasi">
+          <a class="poster" href="https://senyasi.vercel.app" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/senyasi.svg" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/senyasi.svg" alt="SENYASI" width="96" height="96">
+            <span class="poster-url">senyasi.vercel.app</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <div class="project-body">
+            <h3>SENYASI</h3>
+            <p class="project-role">Author</p>
+            <p class="project-desc">A sign-language spell duel: fingerspell Filipino words in FSL to your webcam to cast spells. A team entry for the DOST Level Up 3.0 game development challenge.</p>
+            <dl class="facts">
+              <div class="fact fact--privacy">
+                <dt>Privacy</dt>
+                <dd>Hand tracking runs in the browser on a self-hosted MediaPipe model. The game makes no network requests, so camera frames stay on your device.</dd>
+              </div>
+              <div class="fact fact--stack">
+                <dt>Stack</dt>
+                <dd><ul class="chips"><li>TypeScript</li><li>Phaser 4</li><li>three.js</li><li>MediaPipe</li><li>Vite</li></ul></dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="project project--abay">
+          <a class="poster" href="https://abaysl-app.vercel.app" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/abay-app.svg" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/abay-app.svg" alt="ABAY" width="96" height="96">
+            <span class="poster-url">abaysl-app.vercel.app</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <div class="project-body">
+            <h3>ABAY</h3>
+            <p class="project-role">Co-author, <a href="https://abay-sl.vercel.app" target="_blank" rel="noopener noreferrer">website</a>, <a href="https://github.com/GEENGEENGEEN/PROJECT_ABAY---Experimental" target="_blank" rel="noopener noreferrer">recognition engine code</a></p>
+            <p class="project-desc">Assistive Bilingual Aid for You: a free web app that reads Filipino Sign Language in the browser and installs like an app. I work on the app and on its website, which sends people to the app and outlines FSL lessons from the signs it knows.</p>
+            <dl class="facts">
+              <div class="fact fact--privacy">
+                <dt>Privacy</dt>
+                <dd>Recognition runs on the device. Camera frames never leave it, and the app keeps working offline after one visit.</dd>
+              </div>
+              <div class="fact fact--stack">
+                <dt>Stack</dt>
+                <dd><ul class="chips"><li>TypeScript</li><li>Vite</li><li>MediaPipe</li><li>React 19</li><li>Tailwind 4</li><li>Express 5</li><li>MongoDB</li></ul></dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="project project--kidney project--wide project--flip">
+          <a class="poster" href="https://kidneydemo.vercel.app" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/kidney.svg" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/kidney.svg" alt="K.I.D.N.E.Y." width="96" height="96">
+            <span class="poster-url">kidneydemo.vercel.app</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <div class="project-body">
+            <h3>K.I.D.N.E.Y.</h3>
+            <p class="project-role">Author of the demonstration site</p>
+            <p class="project-desc">A pitch site for K.I.D.N.E.Y., a low-cost urine-strip reader with SMS follow-up for kidney-risk screening in rural Caraga. Judges tap through a simulated screening, then explore the device's CAD model in 3D: rotate, explode, cut away, x-ray.</p>
+            <dl class="facts">
+              <div class="fact fact--privacy">
+                <dt>Privacy</dt>
+                <dd>No backend, analytics, cookies or outside requests. A service worker keeps the whole site, 3D model included, working offline.</dd>
+              </div>
+              <div class="fact fact--stack">
+                <dt>Stack</dt>
+                <dd><ul class="chips"><li>React 18</li><li>TypeScript</li><li>Vite</li><li>three.js</li><li>Vitest</li><li>Playwright</li></ul></dd>
+              </div>
+            </dl>
+          </div>
+        </li>
+
+        <li class="project project--robec project--compact">
+          <a class="poster" href="https://robec-website.vercel.app" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/robec.svg" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/robec.svg" alt="RobEC" width="96" height="96">
+            <span class="poster-url">robec-website.vercel.app</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <div class="project-body">
+            <h3>RobEC</h3>
+            <p class="project-role">Co-author</p>
+            <p class="project-desc">Website for the Robotics Enthusiasts Club at CSU Main.</p>
+          </div>
+        </li>
+
+        <li class="project project--atongani project--compact">
+          <a class="poster" href="https://atongani.com" target="_blank" rel="noopener noreferrer">
+            <img class="poster-ghost" src="assets/logos/atongani.svg" alt="" width="96" height="96">
+            <img class="poster-logo" src="assets/logos/atongani.svg" alt="AtongAni" width="96" height="96">
+            <span class="poster-url">atongani.com</span>
+            <span class="poster-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+          <div class="project-body">
+            <h3>AtongAni</h3>
+            <p class="project-role">Co-author</p>
+            <p class="project-desc">Website for a Butuan City agricultural wholesaler that lets customers order fresh produce directly from local farmers.</p>
+          </div>
         </li>
       </ul>
     </section>
 
-    <section id="projects" class="section fade-up">
-      <h2>Projects</h2>
+    <section id="security" class="section">
+      <h2>Security</h2>
+      <p class="section-intro">PUWESTO, FIND and CarSUComits each carry a written security review that tracks every finding and its fix status. The rest is practice.</p>
 
-      <ul class="project-list">
-        <li class="project">
-          <h3><a href="https://senyasi.vercel.app" target="_blank" rel="noopener noreferrer">SENYASI <span class="ext" aria-hidden="true">↗</span></a></h3>
-          <p class="project-meta">Author</p>
-          <p>A sign-language spell duel: players fingerspell Filipino words in FSL to a webcam to cast spells.</p>
-          <p class="tags">TypeScript · Phaser · MediaPipe · Vite</p>
-        </li>
-        <li class="project">
-          <h3><a href="https://puwesto-csu.vercel.app" target="_blank" rel="noopener noreferrer">PUWESTO <span class="ext" aria-hidden="true">↗</span></a></h3>
-          <p class="project-meta">Author</p>
-          <p>Stall booking and a live campus map for CSU Main events. Vendors reserve stalls, organisers approve them, and students see who is selling where. Built for CSC 107 Software Engineering 2.</p>
-          <p class="tags">Next.js · React · TypeScript · Tailwind</p>
-        </li>
-        <li class="project">
-          <h3><a href="https://carsucomits-six.vercel.app" target="_blank" rel="noopener noreferrer">CarSUComits <span class="ext" aria-hidden="true">↗</span></a></h3>
-          <p class="project-meta">Author · <a href="https://github.com/Lix-seri/carsucomits" target="_blank" rel="noopener noreferrer">Code</a></p>
-          <p>A commission marketplace for CSU Main students: post paid tasks, hire a classmate, and rate each other after delivery.</p>
-          <p class="tags">Next.js · React · TypeScript · Tailwind · Prisma · PostgreSQL</p>
-        </li>
-        <li class="project">
-          <h3><a href="https://abay-sl.vercel.app" target="_blank" rel="noopener noreferrer">ABAY <span class="ext" aria-hidden="true">↗</span></a></h3>
-          <p class="project-meta">Co-author (website) · <a href="https://github.com/GEENGEENGEEN/PROJECT_ABAY---Experimental" target="_blank" rel="noopener noreferrer">Code (recognition engine)</a></p>
-          <p>A Filipino and American Sign Language recognition project. I built the website that handles app downloads, crowdsourced sign datasets and lessons; a separate Python engine reads fingerspelling from a webcam.</p>
-          <p class="tags">React · Vite · TypeScript · Express · MongoDB</p>
-        </li>
-      </ul>
+      <div class="security-grid">
+        <div class="ledger" id="findings">
+          <h3>Closed in PUWESTO's review</h3>
+          <ul>
+            <li>
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="finding">Stored XSS through <span class="nowrap">JSON-LD</span></span>
+              <span class="status">Fixed</span>
+            </li>
+            <li>
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="finding">Open redirect</span>
+              <span class="status">Fixed</span>
+            </li>
+            <li>
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="finding">CSV formula injection</span>
+              <span class="status">Fixed</span>
+            </li>
+            <li>
+              <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="finding">Equipment lent beyond stock by editing a request</span>
+              <span class="status">Fixed</span>
+            </li>
+          </ul>
+        </div>
 
-      <h3 class="more-heading">More projects</h3>
-      <ul class="project-list compact">
-        <li class="project">
-          <p><strong>FIND</strong> <span class="project-meta">Author</span><br>
-          Faculty Information &amp; Navigate Direction: search a CCIS professor and get their office, office hours, directions and a floor plan.
-          <span class="tags">Next.js · TypeScript · SQLite</span></p>
-        </li>
-        <li class="project">
-          <p><strong><a href="https://robec-website.vercel.app" target="_blank" rel="noopener noreferrer">RobEC <span class="ext" aria-hidden="true">↗</span></a></strong> <span class="project-meta">Co-author</span><br>
-          Website for the Robotics Enthusiasts Club, CSU Main.</p>
-        </li>
-        <li class="project">
-          <p><strong><a href="https://atongani.com" target="_blank" rel="noopener noreferrer">AtongAni <span class="ext" aria-hidden="true">↗</span></a></strong> <span class="project-meta">Co-author</span><br>
-          Website for a Butuan City agricultural wholesaler that connects buyers directly with farmers.</p>
-        </li>
-      </ul>
+        <div class="practice">
+          <div class="practice-item">
+            <span class="practice-icon practice-icon--key" aria-hidden="true"></span>
+            <div>
+              <h3>Defaults I build in</h3>
+              <p>Authorization checked on the server or in the database, never only in the interface. A nonce-based Content-Security-Policy, hashed passwords, rate-limited sign-in, validated input, and an audit log of who changed what.</p>
+            </div>
+          </div>
+          <div class="practice-item">
+            <span class="practice-icon practice-icon--flag" aria-hidden="true"></span>
+            <div>
+              <h3>Lab work and CTFs</h3>
+              <p>For IT107 Information Assurance and Security I assessed DVWA for SQL injection from Kali Linux on an isolated VirtualBox network. I compete in CTFs and write my own triage tools for them: flagscan, cipherid and hashid.</p>
+            </div>
+          </div>
+          <div class="practice-item">
+            <span class="practice-icon practice-icon--window" aria-hidden="true"></span>
+            <div>
+              <h3>This site</h3>
+              <p>Plain HTML and CSS with a little JavaScript. The fonts are self-hosted, nothing loads from another host, and a Content-Security-Policy enforces both. CodeQL scans the repository on every push to main.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="certs" id="certifications">
+        <h3>Certifications</h3>
+        <!-- TODO: add the issuer to each line once confirmed. -->
+        <ul class="record-list">
+          <li><strong>GitHub Cybersecurity Professional</strong> <span class="year">2025</span></li>
+          <li><strong>Network Security Fundamentals</strong> <span class="year">2025</span></li>
+          <li><strong>Web Hacking Exploitation Basics</strong> <span class="year">2024</span></li>
+          <li><strong>Introduction to Network Security</strong> <span class="year">2024</span></li>
+          <li><strong>Practical Secure Coding Workshop</strong> <span class="year">2023</span></li>
+        </ul>
+      </div>
     </section>
 
-    <section id="experience" class="section fade-up">
+    <section id="competitions" class="section band band--night">
+      <h2>Competitions</h2>
+      <p class="section-intro">Capture-the-flag events and a startup pitch.</p>
+
+      <div class="honours">
+        <div class="award">
+          <svg class="award-medal" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M20 4h10l6 22H26z" fill="#5b9dff"/><path d="M44 4H34l-6 22h10z" fill="#3b6ef5"/><circle cx="32" cy="40" r="19" fill="#f2c14e"/><circle cx="32" cy="40" r="13.500" fill="none" stroke="#c8922a" stroke-width="2.500"/><path d="M32 30.500l2.900 6.100 6.600.800-4.900 4.500 1.300 6.600-5.900-3.300-5.900 3.300 1.300-6.600-4.900-4.500 6.600-.800z" fill="#c8922a"/></svg>
+          <div>
+            <h3>1st runner-up</h3>
+            <p>DAUG CTF <span class="year">2025 and 2026</span></p>
+          </div>
+        </div>
+        <ul class="record-list record-list--events">
+          <li>
+            <span class="record-what">
+              <strong>Hack4Gov</strong>
+              <span class="record-result">Participant. The national capture-the-flag run by DICT's CERT-PH.</span>
+            </span>
+            <span class="year">2026</span>
+          </li>
+          <li>
+            <span class="record-what">
+              <strong>PH Startup Week</strong>
+              <span class="record-result">Participant with Team ABAY in the Philippine Startup Challenge pitching competition.</span>
+            </span>
+            <span class="year">2026</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="shots">
+        <div class="shots-row shots-row--a">
+          <figure class="shot">
+            <img src="assets/photos/hack4gov-2026.webp" alt="A team of five in Hack4Gov Caraga jerseys in front of the HackForGov 2026 stage screen with the CERT-PH logo." width="1280" height="960" loading="lazy" decoding="async">
+            <figcaption>Hack4Gov 2026</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/photos/daug-ctf-2026-a.webp" alt="Three competitors working at laptops during DAUG CTF 2026." width="1200" height="800" loading="lazy" decoding="async">
+            <figcaption>DAUG CTF 2026</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/photos/daug-ctf-2026-b.webp" alt="Three competitors at a shared desk with laptops and a monitor during DAUG CTF 2026." width="1200" height="800" loading="lazy" decoding="async">
+            <figcaption>DAUG CTF 2026</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/photos/daug-ctf-2025-a.webp" alt="Three teammates standing in a computer lab in front of a screen showing the CARSU CTF scoreboard site." width="840" height="1120" loading="lazy" decoding="async">
+            <figcaption>DAUG CTF 2025</figcaption>
+          </figure>
+        </div>
+        <div class="shots-row shots-row--b">
+          <figure class="shot">
+            <img src="assets/photos/daug-ctf-2025-b.webp" alt="The same three teammates joking around in the lab after DAUG CTF 2025." width="1200" height="900" loading="lazy" decoding="async">
+            <figcaption>DAUG CTF 2025</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/photos/phsw-2026-startup-challenge.webp" alt="Four members of Team ABAY in black holding certificates of participation on the Philippine Startup Challenge stage, with two organisers." width="1280" height="960" loading="lazy" decoding="async">
+            <figcaption>Philippine Startup Challenge, Team ABAY</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/photos/phsw-2026-badge.webp" alt="A hand holding a PH Startup Week 2026 participant badge in front of the main stage." width="840" height="1120" loading="lazy" decoding="async">
+            <figcaption>PH Startup Week 2026</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/photos/phsw-2026-venue.webp" alt="Large red PHSW letters in the venue lobby at PH Startup Week 2026." width="840" height="1120" loading="lazy" decoding="async">
+            <figcaption>PH Startup Week 2026</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
       <h2>Experience</h2>
       <ul class="timeline">
         <li>
           <p class="date">2022 – 2023</p>
           <div>
-            <h3>Volunteer IT Security Assistant <span class="org">· Community Security</span></h3>
+            <h3>Volunteer IT Security Assistant <span class="org">Community Security</span></h3>
             <p>Ran vulnerability assessments and incident-response support, and built security-awareness training materials for non-technical staff.</p>
           </div>
         </li>
         <li>
           <p class="date">2023 – 2024</p>
           <div>
-            <h3>Head Manager <span class="org">· Handmade Happiness</span></h3>
+            <h3>Head Manager <span class="org">Handmade Happiness</span></h3>
             <p>Ran daily operations, inventory and staff for a family convenience store, including budgeting and supplier relationships.</p>
           </div>
         </li>
         <li>
           <p class="date">2019 – 2021</p>
           <div>
-            <h3>Digital Marketing Manager <span class="org">· Poultry farming industry</span></h3>
+            <h3>Digital Marketing Manager <span class="org">Poultry farming industry</span></h3>
             <p>Ran social media and ad campaigns for a poultry business, tracking engagement and consumer behaviour to steer content.</p>
           </div>
         </li>
       </ul>
     </section>
 
-    <section id="about" class="section fade-up">
-      <h2>About</h2>
-      <p>I'm a software developer from Butuan City, Philippines, still studying at Caraga State University (expected 2027). I build small, real web apps — mostly TypeScript and React — like a sign-language game, a campus marketplace and a stall-booking map. Outside of code I've managed a family store and run digital marketing for a poultry business.</p>
+    <section id="about" class="section section--split">
+      <div>
+        <h2>About</h2>
+        <p class="prose">I'm a web developer from Butuan City, Philippines, studying at Caraga State University (expected 2027). I build small, real web apps for my campus and local clients, mostly in TypeScript and React, and I'm working toward security: I review my own apps before they ship, do the lab work and compete in CTFs. Outside of code I've managed a family store and run digital marketing for a poultry business.</p>
+      </div>
+      <div id="skills">
+        <h2>Skills</h2>
+        <dl class="skill-groups">
+          <div>
+            <dt>Web</dt>
+            <dd><ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li><li>Node.js and Express</li><li>Prisma</li><li>PostgreSQL</li><li>Supabase</li><li>SQLite</li><li>MongoDB</li><li>MapLibre GL</li><li>three.js</li><li>Phaser</li><li>MediaPipe</li></ul></dd>
+          </div>
+          <div>
+            <dt>Security</dt>
+            <dd>Web app hardening (Content-Security-Policy, row-level security, sessions, password hashing, two-factor sign-in, rate limiting, audit logs), finding and fixing XSS and injection bugs, dependency auditing with npm audit and CodeQL, network security fundamentals, Kali Linux, DVWA</dd>
+          </div>
+          <div>
+            <dt>Testing</dt>
+            <dd><ul class="chips"><li>Playwright</li><li>Vitest</li></ul></dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd><ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>SQL</li></ul></dd>
+          </div>
+          <div>
+            <dt>Spoken languages</dt>
+            <dd>Bisaya (native), Tagalog (fluent), English (professional)</dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
-    <section id="skills" class="section fade-up">
-      <h2>Skills &amp; Certifications</h2>
-      <dl class="skill-groups">
-        <div>
-          <dt>Languages</dt>
-          <dd>TypeScript · JavaScript · Python · SQL</dd>
-        </div>
-        <div>
-          <dt>Tools</dt>
-          <dd>React · Next.js · Vite · Tailwind · Prisma · PostgreSQL · MongoDB · Express · Phaser · MediaPipe · Git</dd>
-        </div>
-        <div>
-          <dt>Security</dt>
-          <dd>Secure coding basics · Network security fundamentals · Vulnerability assessment basics</dd>
-        </div>
-        <div>
-          <dt>Spoken languages</dt>
-          <dd>Bisaya (native) · Tagalog (fluent) · English (professional)</dd>
-        </div>
-      </dl>
-
-      <h3 class="more-heading">Certifications</h3>
-      <ul class="cert-list">
-        <li>GitHub Cybersecurity Professional · <span class="todo">[TODO: confirm issuer]</span> · 2025</li>
-        <li>Practical Secure Coding Workshop · <span class="todo">[TODO: confirm issuer]</span> · 2023</li>
-        <li>Web Hacking Exploitation Basics · <span class="todo">[TODO: confirm issuer]</span> · 2024</li>
-        <li>Introduction to Network Security · <span class="todo">[TODO: confirm issuer]</span> · 2024</li>
-        <li>Network Security Fundamentals · <span class="todo">[TODO: confirm issuer]</span> · 2025</li>
+    <section id="contact" class="section band band--mint contact">
+      <h2>Open to web developer and security roles.</h2>
+      <p>The fastest way to reach me is email.</p>
+      <ul class="contact-actions">
+        <li>
+          <a class="btn btn--ink btn--large" href="mailto:madianokurt3@gmail.com">
+            <span>madianokurt3@gmail.com</span>
+            <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+        <li><a class="btn btn--on-mint" href="https://github.com/KurtIsrael12" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a class="btn btn--on-mint" href="https://www.linkedin.com/in/kurtmadiano" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="btn btn--on-mint" href="assets/KurtIsrael_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a></li>
       </ul>
-    </section>
-
-    <section id="contact" class="section fade-up">
-      <h2>Contact</h2>
-      <p>Open to software developer roles. The fastest way to reach me is email.</p>
-      <a class="email-btn" href="mailto:madianokurt@gmail.com">madianokurt@gmail.com</a>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 Kurt Israel Madiano</p>
-    <p>Built by Kurt Israel Madiano</p>
+    <div class="footer-inner">
+      <p class="footer-mark" aria-hidden="true">Madiano</p>
+      <p>© 2026 Kurt Israel Madiano</p>
+      <p>Project names and logos belong to their teams. Archivo, Inter and JetBrains Mono are used under the SIL Open Font License.</p>
+    </div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

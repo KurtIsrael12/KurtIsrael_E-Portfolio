@@ -2,19 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found — Kurt Israel Madiano</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 24px; }
-    .notfound-title { font-size: 3rem; color: var(--accent); font-weight: 600; }
-    .notfound-message { color: var(--muted); margin: 16px 0 24px; }
-  </style>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="notfound">
   <div class="notfound-title">404</div>
   <p class="notfound-message">This page doesn't exist.</p>
-  <a href="index.html">Return home</a>
+  <a href="/">Return home</a>
 </body>
 </html>

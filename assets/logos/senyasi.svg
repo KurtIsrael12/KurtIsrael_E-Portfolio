@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="SENYASI"><title>SENYASI</title>
+<rect width="96" height="96" fill="#1a1833"/>
+<circle cx="48" cy="50" r="33" fill="#29284d"/>
+<path d="M39 70h18v17H39z" fill="#c4682f"/>
+<path d="M39 70h18v5H39z" fill="#7d3623"/>
+<g fill="none" stroke-linecap="round">
+<path d="M35.500 56.500 20 40" stroke="#eaa14b" stroke-width="11.500"/>
+<path d="M60.500 45 66.500 20" stroke="#eaa14b" stroke-width="9.500"/>
+</g>
+<rect x="31" y="38" width="34" height="35" rx="11" fill="#f9cf73"/>
+<path d="M31 57h34v5a11 11 0 0 1-11 11H42a11 11 0 0 1-11-11z" fill="#eaa14b"/>
+<g fill="#f9dc8e">
+<rect x="34" y="34.500" width="9" height="15" rx="4.500"/>
+<rect x="43.500" y="33" width="9" height="16" rx="4.500"/>
+<rect x="53" y="34.500" width="9" height="15" rx="4.500"/>
+</g>
+<g fill="none" stroke="#c4682f" stroke-width="1.600" stroke-linecap="round">
+<path d="M43.250 41v8.500M52.750 41v8.500"/>
+</g>
+<path d="M79 22l1.800 5.200L86 29l-5.200 1.800L79 36l-1.800-5.200L72 29l5.200-1.800z" fill="#f9dc8e"/>
+<path d="M15 64l1.100 3.400 3.400 1.100-3.400 1.100L15 73l-1.100-3.400-3.400-1.100 3.400-1.100z" fill="#eaa14b"/>
+</svg>
