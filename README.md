@@ -1,6 +1,6 @@
 # Kurt Israel Madiano — Portfolio
 
-A one-page portfolio for a web developer with a security focus: hero with a wall of clickable project logos, a four-step "How I work" scroll story, project cards, security, competitions, experience, about, skills and contact.
+A one-page portfolio for a web developer with a security focus: hero with a wall of clickable project logos, a ticker of this page's own security policy, an at-a-glance strip, a four-step "How I work" scroll story, project cards, security, competitions, experience, about, skills and contact.
 
 ## Stack
 
@@ -17,6 +17,7 @@ Each tile in the hero is a link to that project's live site, and so is the poste
 - Images live in `assets/logos/`, one square file per project. CSS rounds the corners, so the file itself is a full square with its own background colour.
 - To add a project: add an image, copy one `<li>` in the `.tiles` list and one `<li class="project project--name">` in the Work section of `index.html`, then give `.project--name` three colours in `style.css`: `--brand` (tints the card, its icons and chips), `--poster-bg` and `--poster-ink`.
 - `project--wide` makes a card span both columns on wide screens; `project--flip` puts its poster on the right.
+- `parker` is a stand-in mark drawn for this page. `can2go`, `scheduler`, `renental`, `trailsync`, `treetrack` and `plantara` come from each project's own brand folder, set on a square of its background colour.
 - `puwesto`, `find`, `carsucomits`, `abay-app`, `abay-web` and `kidney` come from the projects' own brand files. `senyasi`, `robec` and `atongani` are stand-in marks drawn for this page: replace them with the real logos by saving over the files.
 
 ## How I work (chapters.js)
@@ -26,6 +27,13 @@ Four steps (Build, Harden, Break, Keep it private) scroll past a sticky stage wh
 ## Contrast
 
 The page is dark except two light bands: Security, on a faint engineering-pad grid with dark ink (the mint accent is swapped for a deep green there to keep AA contrast), and the mint Contact band. The findings ledger sits on the Security band as a dark terminal window.
+
+## Live previews
+
+Hovering (or focusing) a project poster scans a small browser window up into view showing the site's real front page, with a glowing line riding the edge of the reveal. On touch screens the window reveals as the card crosses the middle of the screen, where scroll-driven animations are supported.
+
+- Screenshots live in `assets/previews/`, one 532×333 WebP per project, named like its logo. To refresh one, screenshot the live site at that ratio and save over the file.
+- Each preview sits inside its poster's link, `aria-hidden`, so screen readers still hear just the project name.
 
 ## Other assets
 

@@ -380,7 +380,7 @@ dl, dd, figure { margin: 0; }
 .tray-head p { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px 8px;
   margin-top: 20px;
 }
@@ -415,7 +415,7 @@ dl, dd, figure { margin: 0; }
   transition-duration: 0.12s;
 }
 .tile-name {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25;
   text-align: center;
@@ -1238,6 +1238,183 @@ dl, dd, figure { margin: 0; }
   user-select: all;
 }
 
+/* New projects: each card's three colours, as for the others above. */
+.project--parker { --brand: #f5c518; --poster-bg: #0f3d24; --poster-ink: #ffffff; }
+.project--can2go { --brand: #e8513f; --poster-bg: #eee3c7; --poster-ink: #1d1a16; }
+.project--scheduler { --brand: #4f9d5c; --poster-bg: #fbf7ee; --poster-ink: #1f4d2b; }
+.project--renental { --brand: #d0453a; --poster-bg: #f6f5f2; --poster-ink: #1a1a1a; }
+.project--trailsync { --brand: #e5b93a; --poster-bg: #2a3733; --poster-ink: #f3efe2; }
+.project--treetrack { --brand: #d2493a; --poster-bg: #f4f1e8; --poster-ink: #1f5d45; }
+.project--plantara { --brand: #e2694a; --poster-bg: #fdf3ec; --poster-ink: #7a2f1c; }
+.tile-icon { object-fit: cover; }
+
+/* Live preview: hovering a poster scans a browser window up into view,
+   showing the site as it actually looks. A glowing line rides the edge of
+   the reveal. On touch screens it reveals as the card crosses mid-screen. */
+.preview {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 13%;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: #0c0f13;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--poster-ink) 22%, transparent), 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  transform: perspective(900px) translateY(14%) rotateX(14deg) scale(0.94);
+  transform-origin: 50% 100%;
+  transition:
+    clip-path 0.7s var(--ease-out),
+    transform 0.8s var(--ease-out),
+    opacity 0.25s var(--ease-out);
+  pointer-events: none;
+}
+.preview img { width: 100%; height: auto; }
+.preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  background: #1b2027;
+}
+.preview-bar i { width: 7px; height: 7px; border-radius: 50%; background: #3a424c; }
+.preview-bar i:first-child { background: #ff5f57; }
+.preview-bar i:nth-child(2) { background: #febc2e; }
+.preview-bar i:nth-child(3) { background: #28c840; }
+.preview-bar b {
+  flex: 1;
+  margin: 0 24px 0 10px;
+  padding: 1px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #aeb6c0;
+  font: 500 0.625rem/1.5 var(--mono);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.preview::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 2px;
+  background: #7dd3ae;
+  box-shadow: 0 0 12px 3px rgba(125, 211, 174, 0.75);
+  transition: top 0.7s var(--ease-out), opacity 0.3s 0.55s;
+}
+.poster-logo,
+.poster-ghost { transition: transform 0.6s var(--ease-out), opacity 0.4s var(--ease-out), filter 0.4s; }
+.poster:hover .preview,
+.poster:focus-visible .preview {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+.poster:hover .preview::after,
+.poster:focus-visible .preview::after { top: 0; opacity: 0; }
+.poster:hover .poster-logo,
+.poster:focus-visible .poster-logo { opacity: 0; transform: scale(0.8); filter: blur(6px); }
+.poster:hover .poster-ghost,
+.poster:focus-visible .poster-ghost { opacity: 0.08; }
+.poster:hover::after,
+.poster:focus-visible::after { opacity: 0; }
+.poster-url,
+.poster-arrow { z-index: 2; }
+.poster-url { padding: 2px 6px; margin-left: -6px; border-radius: 5px; background: color-mix(in srgb, var(--poster-bg) 80%, transparent); }
+.project--wide .preview { left: 12%; right: 12%; top: 16%; }
+@media (hover: none) {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .preview {
+        transition: none;
+        animation: preview-in linear both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 45%;
+      }
+      .preview::after { display: none; }
+    }
+  }
+}
+@keyframes preview-in {
+  from { opacity: 0; clip-path: inset(100% 0 0 0); transform: perspective(900px) translateY(14%) rotateX(14deg) scale(0.94); }
+  20% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; }
+}
+
+/* Ticker: this page's own response policy, scrolling past like a log tail. */
+.ticker {
+  margin-top: 72px;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: #0b0d11;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  padding: 12px 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ticker-track span { padding: 0 22px; }
+.ticker-track span::before { content: "\25B8"; margin-right: 10px; color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track { animation: ticker 46s linear infinite; }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+}
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* At a glance: four numbers in HUD frames. */
+.stats {
+  max-width: var(--max-width);
+  margin: 40px auto 0;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.stats li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 18px 18px 16px;
+  --c: rgba(125, 211, 174, 0.55);
+  --l: 12px;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) left top / 1.5px var(--l),
+    linear-gradient(var(--c), var(--c)) right top / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) right top / 1.5px var(--l),
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) left bottom / 1.5px var(--l),
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) 1.5px,
+    linear-gradient(var(--c), var(--c)) right bottom / 1.5px var(--l),
+    rgba(255, 255, 255, 0.025);
+  background-repeat: no-repeat;
+}
+.stat-num {
+  font-family: var(--display);
+  font-size: clamp(2rem, 7vw, 3rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--text);
+}
+.stat-label { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+@media (min-width: 900px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+  .stats li { padding: 24px 22px 20px; }
+}
+
 /* Motion.
    On load: the name rises out of its line, the coloured sheets fan out from
    behind the tray and the tiles land in order.
@@ -1268,7 +1445,11 @@ dl, dd, figure { margin: 0; }
   .tiles li:nth-child(6) { --i: 5; }
   .tiles li:nth-child(7) { --i: 6; }
   .tiles li:nth-child(8) { --i: 7; }
-  .tiles li:nth-child(n + 9) { --i: 8; }
+  .tiles li:nth-child(9) { --i: 8; }
+  .tiles li:nth-child(10) { --i: 9; }
+  .tiles li:nth-child(11) { --i: 10; }
+  .tiles li:nth-child(12) { --i: 11; }
+  .tiles li:nth-child(n + 13) { --i: 12; }
 
   /* The findings get their marks one by one, once, when the ledger scrolls in. */
   .js-motion .ledger .mark,
@@ -1386,6 +1567,8 @@ dl, dd, figure { margin: 0; }
   .project,
   .wall,
   .poster::after,
+  .preview,
+  .preview::after,
   .chapter,
   .nav-links::after { transition: none; }
   .tile:hover .tile-icon,
