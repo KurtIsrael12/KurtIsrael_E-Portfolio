@@ -1,6 +1,6 @@
 # Kurt Israel Madiano — Portfolio
 
-A one-page portfolio for a web developer with a security focus: hero with a wall of clickable project logos, project cards, security, competitions, experience, about, skills and contact.
+A one-page portfolio for a web developer with a security focus: hero with a wall of clickable project logos, a four-step "How I work" scroll story, project cards, security, competitions, experience, about, skills and contact.
 
 ## Stack
 
@@ -19,6 +19,14 @@ Each tile in the hero is a link to that project's live site, and so is the poste
 - `project--wide` makes a card span both columns on wide screens; `project--flip` puts its poster on the right.
 - `puwesto`, `find`, `carsucomits`, `abay-app`, `abay-web` and `kidney` come from the projects' own brand files. `senyasi`, `robec` and `atongani` are stand-in marks drawn for this page: replace them with the real logos by saving over the files.
 
+## How I work (chapters.js)
+
+Four steps (Build, Harden, Break, Keep it private) scroll past a sticky stage where about 1,500 particles (750 on phones) re-form into a new shape for each step: code brackets, a shield, a flag, a padlock. Shapes are drawn on an offscreen canvas and sampled, so adding one is a new drawing function in `shapes` plus `data-shape` on a chapter. Plain 2D canvas with fake depth and perspective, no libraries. The loop runs only while the stage is on screen and the tab is visible; device pixel ratio is capped at 2. Without JavaScript the steps read as a plain list.
+
+## Contrast
+
+The page is dark except two light bands: Security, on a faint engineering-pad grid with dark ink (the mint accent is swapped for a deep green there to keep AA contrast), and the mint Contact band. The findings ledger sits on the Security band as a dark terminal window.
+
 ## Other assets
 
 - `assets/photos/`: competition photos as WebP, resized and with metadata stripped. The QR code on the event badge is blurred on purpose: the original scanned to an attendee code.
@@ -29,9 +37,9 @@ Each tile in the hero is a link to that project's live site, and so is the poste
 
 - **On load:** the name rises out of its line, the coloured sheets fan out from behind the tray and the tiles land in order.
 - **On scroll** (browsers with scroll-driven animations): cards settle into place, the large logo behind each poster drifts, the medal swings in, the sheets fan wider and the footer name slides. These move things but never hide them, so nothing is missing where they are unsupported.
-- **On a pointer:** icons near the pointer lift like a dock, arrows nudge, buttons press. The nav underline slides to the section in view, and the "Fixed" marks in the security ledger arrive once.
+- **On a pointer:** the tray of sites tilts toward the pointer and floats above its sheets, icons near the pointer lift like a dock, the corner brackets on each poster close in like a target lock, arrows nudge, buttons press. The nav underline slides to the section in view, and the "Fixed" marks in the security ledger arrive once.
 
-Nothing loops. `prefers-reduced-motion` replaces all of it with a single fade, and the page reads the same with JavaScript off.
+The particle stage is the only thing that keeps moving, with a slow sway so its depth reads on touch screens. `prefers-reduced-motion` switches its shapes in place without a tween and replaces everything else with a single fade, and the page reads the same with JavaScript off.
 
 ## Run locally
 

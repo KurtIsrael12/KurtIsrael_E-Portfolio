@@ -25,6 +25,7 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script src="chapters.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,6 +47,7 @@
     <section class="hero">
       <div class="hero-text">
         <img src="assets/kurt.webp" alt="" class="hero-photo" width="88" height="88">
+        <p class="kicker kicker--hero"><span aria-hidden="true">&gt;</span> whoami<span class="caret" aria-hidden="true"></span></p>
         <h1 class="hero-name"><span class="line"><span>Kurt Israel</span></span> <span class="line"><span>Madiano</span></span></h1>
         <ul class="role-tags">
           <li class="tag tag--web"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Web developer</li>
@@ -155,7 +157,48 @@
       </div>
     </section>
 
+    <section class="chapters" id="method" aria-labelledby="method-title">
+      <div class="chapters-head">
+        <p class="kicker" aria-hidden="true">// 01</p>
+        <h2 id="method-title">How I work</h2>
+      </div>
+      <div class="chapters-body">
+        <div class="stage" aria-hidden="true">
+          <canvas class="stage-canvas"></canvas>
+          <p class="stage-count"><span class="stage-now">01</span> / 04</p>
+          <ol class="stage-dots"><li></li><li></li><li></li><li></li></ol>
+        </div>
+        <ol class="chapter-list">
+          <li class="chapter" data-shape="code">
+            <p class="chapter-index">01 of 04 · Build</p>
+            <h3>&ldquo;Small, real apps for people I can <em>walk over to</em>.&rdquo;</h3>
+            <p>A stall-booking map for campus events, a faculty finder with lit-up floor plans, a student commission marketplace. Each one has users down the hall, so each one has to actually work.</p>
+            <p class="chapter-meta">PUWESTO · FIND · CarSUComits</p>
+          </li>
+          <li class="chapter" data-shape="shield">
+            <p class="chapter-index">02 of 04 · Harden</p>
+            <h3>&ldquo;Authorization lives in the <em>database</em>, not the button.&rdquo;</h3>
+            <p>Row-level security, a nonce-based Content-Security-Policy, hashed passwords, two-factor sign-in, rate limits and an audit log of who changed what, built in before launch rather than bolted on after.</p>
+            <p class="chapter-meta">RLS · CSP · scrypt · TOTP · audit logs</p>
+          </li>
+          <li class="chapter" data-shape="flag">
+            <p class="chapter-index">03 of 04 · Break</p>
+            <h3>&ldquo;Then I attack it like I would <em>a flag</em>.&rdquo;</h3>
+            <p>Every app gets a written review that tracks each finding to a fix. Outside my own code I compete in CTFs, assess DVWA from Kali on an isolated lab network, and write my own triage tools.</p>
+            <p class="chapter-meta">DAUG CTF 1st runner-up 2025 &amp; 2026 · Hack4Gov 2026</p>
+          </li>
+          <li class="chapter" data-shape="lock">
+            <p class="chapter-index">04 of 04 · Keep it private</p>
+            <h3>&ldquo;The safest data is the data that <em>never leaves</em> the device.&rdquo;</h3>
+            <p>The sign-language reader, the spell-duel game and the kidney-screening demo all run on the device: camera frames stay local, nothing phones home, and they keep working offline.</p>
+            <p class="chapter-meta">ABAY · SENYASI · K.I.D.N.E.Y.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section id="work" class="section">
+      <p class="kicker" aria-hidden="true">// 02</p>
       <h2>Work</h2>
       <p class="section-intro">What each site does, what it is built with, and how it is protected.</p>
 
@@ -334,14 +377,18 @@
       </ul>
     </section>
 
-    <section id="security" class="section">
+    <section id="security" class="section band band--paper">
+      <p class="kicker" aria-hidden="true">// 03</p>
       <h2>Security</h2>
       <p class="section-intro">PUWESTO, FIND and CarSUComits each carry a written security review that tracks every finding and its fix status. The rest is practice.</p>
 
       <div class="security-grid">
-        <div class="ledger" id="findings">
-          <h3>Closed in PUWESTO's review</h3>
-          <ul>
+        <div class="ledger terminal" id="findings">
+          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span><p>~/puwesto — zsh</p></div>
+          <div class="terminal-body">
+            <p class="terminal-cmd" aria-hidden="true"><span class="prompt">$</span> grep -i "status: fixed" SECURITY-REVIEW.md</p>
+            <h3>Closed in PUWESTO's review</h3>
+            <ul>
             <li>
               <span class="mark" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3.5 8.5 6.5 11.5 12.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               <span class="finding">Stored XSS through <span class="nowrap">JSON-LD</span></span>
@@ -362,7 +409,9 @@
               <span class="finding">Equipment lent beyond stock by editing a request</span>
               <span class="status">Fixed</span>
             </li>
-          </ul>
+            </ul>
+            <p class="terminal-cmd terminal-end" aria-hidden="true"><span class="prompt">$</span> <span class="caret"></span></p>
+          </div>
         </div>
 
         <div class="practice">
@@ -404,6 +453,7 @@
     </section>
 
     <section id="competitions" class="section band band--night">
+      <p class="kicker" aria-hidden="true">// 04</p>
       <h2>Competitions</h2>
       <p class="section-intro">Capture-the-flag events and a startup pitch.</p>
 
@@ -474,6 +524,7 @@
     </section>
 
     <section id="experience" class="section">
+      <p class="kicker" aria-hidden="true">// 05</p>
       <h2>Experience</h2>
       <ul class="timeline">
         <li>
@@ -502,10 +553,12 @@
 
     <section id="about" class="section section--split">
       <div>
+        <p class="kicker" aria-hidden="true">// 06</p>
         <h2>About</h2>
         <p class="prose">I'm a web developer from Butuan City, Philippines, studying at Caraga State University (expected 2027). I build small, real web apps for my campus and local clients, mostly in TypeScript and React, and I'm working toward security: I review my own apps before they ship, do the lab work and compete in CTFs. Outside of code I've managed a family store and run digital marketing for a poultry business.</p>
       </div>
       <div id="skills">
+        <p class="kicker" aria-hidden="true">// 07</p>
         <h2>Skills</h2>
         <dl class="skill-groups">
           <div>
@@ -552,6 +605,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p class="footer-mark" aria-hidden="true">Madiano</p>
+      <p class="footer-flag" aria-hidden="true">flag{y0u_r34d_t0_th3_3nd}</p>
       <p>© 2026 Kurt Israel Madiano</p>
       <p>Project names and logos belong to their teams. Archivo, Inter and JetBrains Mono are used under the SIL Open Font License.</p>
     </div>

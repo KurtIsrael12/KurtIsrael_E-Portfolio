@@ -1,4 +1,4 @@
-// Three small enhancements. The page reads and works the same without any of them.
+// Small enhancements. The page reads and works the same without any of them.
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const canObserve = 'IntersectionObserver' in window;
@@ -92,5 +92,31 @@ if (tiles && finePointer.matches && !reducedMotion.matches) {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     arts.forEach((art) => art.firstElementChild.style.removeProperty('--p'));
+  });
+}
+
+// 4. Hero depth: the tray of sites tilts a few degrees toward the pointer.
+const wall = document.querySelector('.wall');
+const hero = document.querySelector('.hero');
+if (wall && hero && finePointer.matches && !reducedMotion.matches) {
+  const MAX_TILT = 7; // degrees
+  let tiltFrame = 0;
+  let nx = 0;
+  let ny = 0;
+  const tilt = () => {
+    tiltFrame = 0;
+    wall.style.setProperty('--ry', `${(nx * MAX_TILT).toFixed(2)}deg`);
+    wall.style.setProperty('--rx', `${(-ny * MAX_TILT).toFixed(2)}deg`);
+  };
+  hero.addEventListener('pointermove', (event) => {
+    const box = wall.getBoundingClientRect();
+    nx = Math.max(-1, Math.min(1, (event.clientX - (box.left + box.width / 2)) / (box.width * 1.2)));
+    ny = Math.max(-1, Math.min(1, (event.clientY - (box.top + box.height / 2)) / (box.height * 1.2)));
+    if (!tiltFrame) tiltFrame = requestAnimationFrame(tilt);
+  });
+  hero.addEventListener('pointerleave', () => {
+    nx = 0;
+    ny = 0;
+    if (!tiltFrame) tiltFrame = requestAnimationFrame(tilt);
   });
 }

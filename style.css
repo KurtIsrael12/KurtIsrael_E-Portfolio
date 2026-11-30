@@ -445,9 +445,35 @@ dl, dd, figure { margin: 0; }
   margin: 0 auto;
   padding: 80px var(--gutter) 0;
 }
-.section h2 {
-  font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+.section h2,
+.chapters h2 {
+  font-size: clamp(2.25rem, 8vw, 4.25rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.95;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+/* "// 02" above each section title, like a comment in source. */
+.kicker {
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.kicker--hero {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+.kicker--hero span:first-child { color: var(--accent); }
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  background: var(--accent);
 }
 .section-intro {
   margin-top: 12px;
@@ -881,6 +907,7 @@ dl, dd, figure { margin: 0; }
 /* Contact: the closing band */
 .contact h2 {
   max-width: 16ch;
+  text-transform: none;
   font-size: clamp(2.125rem, 8.4vw, 4rem);
   font-stretch: 116%;
   font-weight: 750;
@@ -950,6 +977,266 @@ dl, dd, figure { margin: 0; }
   line-height: 1;
 }
 .notfound-message { color: var(--muted); margin: 16px 0 24px; }
+
+/* Hero depth: the tray of sites tilts toward the pointer and floats above
+   its coloured sheets. script.js sets --rx and --ry; without it, nothing tilts. */
+.wall {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out);
+}
+.tray { translate: 0 0 36px; }
+.hero { position: relative; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -80px -20% auto;
+  height: 620px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 72% 46%, rgba(125, 211, 174, 0.12), transparent),
+    radial-gradient(closest-side at 18% 20%, rgba(59, 110, 245, 0.10), transparent);
+}
+
+/* Chapters: four steps of how I work. A particle field on the left re-forms
+   into a new shape for each step. Without JavaScript the steps read as a list. */
+.chapters {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 96px var(--gutter) 0;
+}
+.chapters-body { position: relative; margin-top: 24px; }
+.stage { display: none; }
+.has-stage .stage {
+  display: block;
+  position: sticky;
+  top: 56px;
+  z-index: 0;
+  height: 42vh;
+  height: 42svh;
+  margin: 0 calc(var(--gutter) * -1);
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(125, 211, 174, 0.07), transparent);
+}
+.stage-canvas { width: 100%; height: 100%; display: block; }
+.stage-count {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 8px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.stage-now { color: var(--accent); }
+.stage-dots {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+.stage-dots li {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: background-color 0.3s, transform 0.3s var(--ease-out);
+}
+.stage-dots li.is-on { background: var(--accent); transform: scale(1.5); }
+.chapter-list { position: relative; z-index: 1; display: grid; gap: 24px; padding: 0; list-style: none; }
+.chapter {
+  padding: 22px 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(15, 17, 21, 0.82);
+  backdrop-filter: blur(4px);
+}
+.has-stage .chapter { margin-bottom: 30vh; }
+.has-stage .chapter:last-child { margin-bottom: 8vh; }
+.chapter-index {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.chapter h3 {
+  margin-top: 12px;
+  font-size: clamp(1.375rem, 5.6vw, 2rem);
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.chapter h3 em { font-style: normal; color: var(--accent); }
+.chapter p:not(.chapter-index):not(.chapter-meta) {
+  margin-top: 14px;
+  max-width: 52ch;
+  color: var(--text-2);
+}
+.chapter-meta {
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.has-stage .chapter { transition: opacity 0.5s var(--ease-out), border-color 0.5s; opacity: 0.38; }
+.has-stage .chapter.is-active { opacity: 1; border-color: rgba(125, 211, 174, 0.35); }
+@media (min-width: 900px) {
+  .chapters { padding-top: 144px; }
+  .chapters-body {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 48px;
+    margin-top: 40px;
+  }
+  .has-stage .stage {
+    top: 64px;
+    height: calc(100vh - 96px);
+    height: calc(100svh - 96px);
+    margin: 0;
+    border-radius: 18px;
+  }
+  .stage-count { left: 8px; bottom: 16px; }
+  .stage-dots { right: 8px; bottom: 20px; }
+  .chapter {
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+  .has-stage .chapter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 78vh;
+    margin-bottom: 0;
+  }
+  .has-stage .chapter:last-child { margin-bottom: 10vh; }
+  .chapter h3 { font-size: clamp(1.75rem, 2.8vw, 2.375rem); }
+}
+
+/* Paper band: the Security section flips to dark ink on light, for contrast,
+   on a faint grid like an engineering pad. The mint accent is too pale for a
+   light ground, so it is swapped for a deep green that keeps AA contrast. */
+.band--paper {
+  --band-bg: #eaf0ec;
+  --text: #0d1512;
+  --text-2: #22302b;
+  --muted: #45524d;
+  --line: rgba(13, 21, 18, 0.12);
+  --line-strong: rgba(13, 21, 18, 0.24);
+  --accent: #0b6b47;
+  position: relative;
+  isolation: isolate;
+  color: var(--text);
+}
+.band--paper::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(13, 21, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 21, 18, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: center top;
+}
+.band--paper ::selection { background: var(--text); color: #eaf0ec; }
+.band--paper :focus-visible { outline-color: var(--text); }
+.band--paper .section-intro { color: var(--muted); }
+.band--paper .practice-icon--key { background: rgba(160, 110, 10, 0.14); color: #7a5300; }
+.band--paper .practice-icon--flag { background: rgba(59, 110, 245, 0.14); color: #2148b8; }
+.band--paper .practice-icon--window { background: rgba(11, 107, 71, 0.13); color: var(--accent); }
+.band--paper .year { color: var(--muted); }
+.band--paper .record-list,
+.band--paper .record-list li { border-color: var(--line-strong); }
+
+/* The findings ledger as a terminal window: dark glass on the light band. */
+.terminal {
+  --t-text: #e6e8eb;
+  --t-muted: #9aa3ad;
+  --t-accent: #7dd3ae;
+  padding: 0;
+  overflow: hidden;
+  background: #0c0f13;
+  border: 1px solid #0c0f13;
+  color: var(--t-text);
+  box-shadow: 0 30px 60px -30px rgba(13, 21, 18, 0.55), 0 12px 24px -16px rgba(13, 21, 18, 0.4);
+}
+.terminal ::selection { background: var(--t-accent); color: #0b1512; }
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  background: #171b21;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.terminal-bar span { width: 11px; height: 11px; border-radius: 50%; background: #3a424c; }
+.terminal-bar span:first-child { background: #ff5f57; }
+.terminal-bar span:nth-child(2) { background: #febc2e; }
+.terminal-bar span:nth-child(3) { background: #28c840; }
+.terminal-bar p {
+  flex: 1;
+  margin-right: 46px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--t-muted);
+}
+.terminal-body { padding: 18px 20px 20px; }
+.terminal-cmd {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--t-muted);
+  overflow-wrap: anywhere;
+}
+.terminal-cmd .prompt { color: var(--t-accent); margin-right: 4px; }
+.terminal-cmd .caret { background: var(--t-accent); }
+.terminal h3 { margin-top: 14px; color: var(--t-text); }
+.terminal li { border-top-color: rgba(255, 255, 255, 0.09); }
+.terminal li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
+.terminal .mark { background: rgba(125, 211, 174, 0.16); color: var(--t-accent); }
+.terminal .status { color: var(--t-accent); text-transform: uppercase; letter-spacing: 0.06em; }
+.terminal-end { margin-top: 14px; }
+
+/* HUD brackets on each poster: four corners that close in, like a target
+   lock, when the poster is hovered or focused. */
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  pointer-events: none;
+  opacity: 0.35;
+  --c: var(--poster-ink);
+  --l: 18px;
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) left top / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) right top / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) right top / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) left bottom / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) right bottom / 2px var(--l);
+  background-repeat: no-repeat;
+  transition: inset 0.5s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+.poster:hover::after,
+.poster:focus-visible::after { inset: 34px 22%; opacity: 0.9; }
+.poster-url { z-index: 1; }
+
+/* A last line for whoever reads this far. */
+.footer-flag {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.16);
+  user-select: all;
+}
 
 /* Motion.
    On load: the name rises out of its line, the coloured sheets fan out from
@@ -1097,6 +1384,9 @@ dl, dd, figure { margin: 0; }
   .btn-arrow svg,
   .poster-arrow svg,
   .project,
+  .wall,
+  .poster::after,
+  .chapter,
   .nav-links::after { transition: none; }
   .tile:hover .tile-icon,
   .tile:focus-visible .tile-icon { --p: 0; }
