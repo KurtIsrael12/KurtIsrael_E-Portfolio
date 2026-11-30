@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0f1115">
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
   <script src="chapters.js" defer></script>
+  <script src="fun.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -201,8 +202,8 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Content-Security-Policy: default-src 'none'</span><span>script-src 'self'</span><span>style-src 'self'</span><span>img-src 'self'</span><span>font-src 'self'</span><span>base-uri 'none'</span><span>form-action 'none'</span><span>referrer: strict-origin-when-cross-origin</span><span>third-party requests: 0</span><span>CodeQL: on every push</span>
-        <span>Content-Security-Policy: default-src 'none'</span><span>script-src 'self'</span><span>style-src 'self'</span><span>img-src 'self'</span><span>font-src 'self'</span><span>base-uri 'none'</span><span>form-action 'none'</span><span>referrer: strict-origin-when-cross-origin</span><span>third-party requests: 0</span><span>CodeQL: on every push</span>
+        <span>Content-Security-Policy: default-src 'none'</span><span>script-src 'self'</span><span>style-src 'self'</span><span>img-src 'self'</span><span>font-src 'self'</span><span>base-uri 'none'</span><span>form-action 'none'</span><span>referrer: strict-origin-when-cross-origin</span><span>third-party requests on load: 0</span><span>frame-src: open.spotify.com, after you press play</span><span>CodeQL: on every push</span>
+        <span>Content-Security-Policy: default-src 'none'</span><span>script-src 'self'</span><span>style-src 'self'</span><span>img-src 'self'</span><span>font-src 'self'</span><span>base-uri 'none'</span><span>form-action 'none'</span><span>referrer: strict-origin-when-cross-origin</span><span>third-party requests on load: 0</span><span>frame-src: open.spotify.com, after you press play</span><span>CodeQL: on every push</span>
       </div>
     </div>
 
@@ -210,7 +211,7 @@
       <li><span class="stat-num">16</span><span class="stat-label">live sites shipped</span></li>
       <li><span class="stat-num">2&times;</span><span class="stat-label">1st runner-up, DAUG CTF</span></li>
       <li><span class="stat-num">5</span><span class="stat-label">security certifications</span></li>
-      <li><span class="stat-num">0</span><span class="stat-label">third-party requests on this page</span></li>
+      <li><span class="stat-num">0</span><span class="stat-label">third-party requests on load</span></li>
     </ul>
 
     <section class="chapters" id="method" aria-labelledby="method-title">
@@ -824,6 +825,30 @@
       </div>
     </section>
 
+    <section id="soundtrack" class="section soundtrack" aria-labelledby="soundtrack-title">
+      <p class="kicker" aria-hidden="true">// 08</p>
+      <h2 id="soundtrack-title">Soundtrack</h2>
+      <p class="section-intro">What I code to: wave to earth, start to finish. The player comes from Spotify and loads only when you press play, so until then this page makes no third-party requests.</p>
+      <div class="deck">
+        <div class="deck-controls">
+          <button type="button" class="pick" data-spotify="playlist:0edXyF9cMM22m2BXTWh90q" aria-pressed="false">
+            <span class="pick-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pick-text"><strong>Play wave to earth</strong><span>Every song, one playlist</span></span>
+          </button>
+          <p class="deck-aside">Mellow Korean indie with a little jazz. Pick any track in the player once it loads.</p>
+        </div>
+        <div class="player">
+          <div class="player-slot">
+            <div class="player-idle" aria-hidden="true">
+              <span class="vinyl"></span>
+              <p>&gt; player offline<br>press play to load it_</p>
+            </div>
+          </div>
+          <p class="player-note" aria-live="polite">Nothing has loaded from Spotify yet.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="section band band--sky contact">
       <h2>Open to web developer and security roles.</h2>
       <p>The fastest way to reach me is email.</p>
@@ -844,7 +869,25 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <p class="footer-mark" aria-hidden="true">Madiano</p>
-      <p class="footer-flag" aria-hidden="true">flag{y0u_r34d_t0_th3_3nd}</p>
+      <p class="footer-flag">flag{y0u_r34d_t0_th3_3nd}</p>
+      <form class="ctf" novalidate>
+        <label for="ctf-input"><span class="prompt" aria-hidden="true">$</span> submit_flag <span class="ctf-hint">There is one flag hidden on this page.</span></label>
+        <div class="ctf-row">
+          <input id="ctf-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="flag{...}" aria-describedby="ctf-status">
+          <button type="submit" class="btn">Submit</button>
+        </div>
+        <p class="ctf-status" id="ctf-status" aria-live="polite"></p>
+      </form>
+      <div class="coupon" tabindex="-1" hidden>
+        <p class="coupon-kicker">Reward unlocked</p>
+        <p class="coupon-title"><strong>5% off</strong> your commission</p>
+        <p class="coupon-code" aria-label="Your coupon code"></p>
+        <p class="coupon-terms">Unique to you. Email it when you ask for a quote and it comes off the price of one commission.</p>
+        <div class="coupon-actions">
+          <button type="button" class="btn coupon-copy">Copy code</button>
+          <a class="btn btn--primary coupon-mail" href="mailto:madianokurt3@gmail.com"><span>Email to redeem</span></a>
+        </div>
+      </div>
       <p>© 2026 Kurt Israel Madiano</p>
       <p>Project names and logos belong to their teams. Archivo, Inter and JetBrains Mono are used under the SIL Open Font License.</p>
     </div>

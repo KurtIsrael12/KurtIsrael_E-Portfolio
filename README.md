@@ -6,8 +6,8 @@ A one-page portfolio for a web developer with a security focus: hero with a wall
 
 Plain HTML, CSS and a little vanilla JS. No framework, no build step, no dependencies.
 
-- **Nothing loads from another host.** Archivo (headings), Inter (body) and JetBrains Mono (code and dates) are self-hosted in `assets/fonts/` under the SIL Open Font License; the licence texts sit alongside. Archivo is subset to the weights, widths and glyphs the headings use.
-- **Content-Security-Policy** in a `<meta>` tag on every page: `default-src 'none'`, with scripts, styles, images and fonts allowed from this site only. No inline scripts or styles.
+- **Nothing loads from another host until a visitor presses play on the Soundtrack.** Archivo (headings), Inter (body) and JetBrains Mono (code and dates) are self-hosted in `assets/fonts/` under the SIL Open Font License; the licence texts sit alongside. Archivo is subset to the weights, widths and glyphs the headings use.
+- **Content-Security-Policy** in a `<meta>` tag on every page: `default-src 'none'`, with scripts, styles, images and fonts allowed from this site only, and `frame-src https://open.spotify.com` for the Soundtrack player. No inline scripts or styles.
 - **CodeQL** scans the repository on every push to `main`.
 
 ## The logo wall and project cards
@@ -33,7 +33,20 @@ The page is dark except two light bands: Security, on a faint engineering-pad gr
 Hovering (or focusing) a project poster scans a small browser window up into view showing the site's real front page, with a glowing line riding the edge of the reveal. On touch screens the window reveals as the card crosses the middle of the screen, where scroll-driven animations are supported.
 
 - Screenshots live in `assets/previews/`, one 532×333 WebP per project, named like its logo. To refresh one, screenshot the live site at that ratio and save over the file.
+- The OCCS Scheduler preview shows the site as it was before the Figma restyle (commit `d8f1c17` of KurtIsrael12/scheduler), built and screenshotted locally; its card still links to the live site.
 - Each preview sits inside its poster's link, `aria-hidden`, so screen readers still hear just the project name.
+
+## Soundtrack (fun.js)
+
+One button loads Spotify's player for a single playlist, "wave to earth: all songs" (`0edXyF9cMM22m2BXTWh90q`). The iframe is created only on click, so the page makes no third-party request before that, and the script refuses any playlist but that one. To change it, update the ID in both `index.html` (`data-spotify`) and `fun.js` (`ALLOWED`). Visitors without a Spotify sign-in in their browser hear 30-second previews.
+
+## Capture the flag and the coupon (fun.js)
+
+The footer hides a flag and a box to submit it. The answer is checked against a SHA-256 hash. A correct flag sets off confetti, plays one of three original 8-bit celebration fanfares ("Level Clear", "Root Shell", "Flag Captured", synthesised live with the Web Audio API, no audio files), and shows a coupon for 5% off one commission.
+
+- Codes look like `KIM5-XXXX-XXXX-C`, from the alphabet `23456789ABCDEFGHJKLMNPQRSTUVWXYZ`. The last character is a check: add up each of the eight X characters' position in that alphabet (0–31) times its place (1–8), take the total mod 32, and it should be the alphabet letter at that number. A code that fails is mistyped or made up.
+- There is no server, so codes are not recorded anywhere and anyone who finds the flag can get one. Each browser keeps its code. Honour them by email at your discretion, for example one per client.
+- Changing the flag: edit the footer text and replace `FLAG_SHA256` in `fun.js` with the new flag's SHA-256 (`printf '%s' 'flag{...}' | sha256sum`).
 
 ## Other assets
 
