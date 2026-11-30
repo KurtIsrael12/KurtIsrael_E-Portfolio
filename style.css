@@ -32,8 +32,8 @@
   --text: #e6e8eb;
   --text-2: #c3c9d1;
   --muted: #9aa3ad;
-  --accent: #7dd3ae;
-  --accent-ink: #0b1512;
+  --accent: #7fb2ff;
+  --accent-ink: #08132b;
   --blue: #5b9dff;
   --blue-deep: #3b6ef5;
   --gold: #f2c14e;
@@ -217,14 +217,14 @@ dl, dd, figure { margin: 0; }
   font-weight: 600;
   padding-right: 6px;
 }
-.btn--primary:hover { background: #97e0c1; border-color: #97e0c1; }
+.btn--primary:hover { background: #a3c8ff; border-color: #a3c8ff; }
 .btn-arrow {
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
   border-radius: var(--radius-small);
-  background: rgba(11, 21, 18, 0.16);
+  background: rgba(8, 19, 43, 0.16);
 }
 .btn-arrow svg,
 .poster-arrow svg { transition: transform 0.35s var(--ease-out); }
@@ -245,13 +245,13 @@ dl, dd, figure { margin: 0; }
   font-weight: 600;
 }
 .btn--ink:hover { background: #1b2028; border-color: #1b2028; }
-.btn--ink .btn-arrow { background: rgba(125, 211, 174, 0.2); color: var(--accent); }
-.btn--on-mint {
-  border-color: rgba(11, 21, 18, 0.42);
+.btn--ink .btn-arrow { background: rgba(127, 178, 255, 0.2); color: var(--accent); }
+.btn--on-sky {
+  border-color: rgba(8, 19, 43, 0.42);
   color: var(--accent-ink);
   font-weight: 600;
 }
-.btn--on-mint:hover { background: rgba(11, 21, 18, 0.1); border-color: var(--accent-ink); }
+.btn--on-sky:hover { background: rgba(8, 19, 43, 0.1); border-color: var(--accent-ink); }
 
 /* Small labels: role tags and tech chips */
 .tag {
@@ -266,7 +266,7 @@ dl, dd, figure { margin: 0; }
 }
 .tag svg { flex: none; }
 .tag--web { background: rgba(91, 157, 255, 0.16); color: #b4d0ff; }
-.tag--sec { background: rgba(125, 211, 174, 0.16); color: var(--accent); }
+.tag--sec { background: rgba(65, 105, 225, 0.24); color: #a9c4ff; }
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -492,12 +492,12 @@ dl, dd, figure { margin: 0; }
 }
 .band--night { --band-bg: var(--night); }
 .band--night .section-intro { color: #a9b4c4; }
-.band--mint {
+.band--sky {
   --band-bg: var(--accent);
   color: var(--accent-ink);
 }
-.band--mint ::selection { background: var(--accent-ink); color: var(--accent); }
-.band--mint :focus-visible { outline-color: var(--accent-ink); }
+.band--sky ::selection { background: var(--accent-ink); color: var(--accent); }
+.band--sky :focus-visible { outline-color: var(--accent-ink); }
 @media (min-width: 900px) {
   .section { padding-top: 128px; }
   .band { margin-top: 128px; padding-top: 96px; padding-bottom: 104px; }
@@ -510,7 +510,7 @@ dl, dd, figure { margin: 0; }
   margin-top: 40px;
 }
 .project {
-  --brand: #7dd3ae;
+  --brand: #7fb2ff;
   display: grid;
   align-content: start;
   overflow: hidden;
@@ -677,7 +677,7 @@ dl, dd, figure { margin: 0; }
   width: 30px;
   height: 30px;
   border-radius: var(--radius-small);
-  background: rgba(125, 211, 174, 0.16);
+  background: rgba(127, 178, 255, 0.16);
   color: var(--accent);
 }
 .finding { font-weight: 500; line-height: 1.35; }
@@ -711,7 +711,7 @@ dl, dd, figure { margin: 0; }
 }
 .practice-icon--key { --icon: url("assets/icons/key.svg"); background: rgba(242, 193, 78, 0.16); color: var(--gold); }
 .practice-icon--flag { --icon: url("assets/icons/flag.svg"); background: rgba(91, 157, 255, 0.18); color: #b4d0ff; }
-.practice-icon--window { --icon: url("assets/icons/window.svg"); background: rgba(125, 211, 174, 0.16); color: var(--accent); }
+.practice-icon--window { --icon: url("assets/icons/window.svg"); background: rgba(127, 178, 255, 0.16); color: var(--accent); }
 .practice p {
   margin-top: 6px;
   max-width: var(--measure);
@@ -928,7 +928,7 @@ dl, dd, figure { margin: 0; }
 .contact-actions li:first-child .btn { max-width: 100%; }
 @media (min-width: 640px) {
   .contact-actions li:first-child { flex: none; }
-  .contact-actions .btn--on-mint { min-height: 56px; padding: 0 20px; }
+  .contact-actions .btn--on-sky { min-height: 56px; padding: 0 20px; }
 }
 
 /* Footer */
@@ -995,7 +995,7 @@ dl, dd, figure { margin: 0; }
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 72% 46%, rgba(125, 211, 174, 0.12), transparent),
+    radial-gradient(closest-side at 72% 46%, rgba(127, 178, 255, 0.12), transparent),
     radial-gradient(closest-side at 18% 20%, rgba(59, 110, 245, 0.10), transparent);
 }
 
@@ -1017,7 +1017,7 @@ dl, dd, figure { margin: 0; }
   height: 42svh;
   margin: 0 calc(var(--gutter) * -1);
   pointer-events: none;
-  background: radial-gradient(closest-side, rgba(125, 211, 174, 0.07), transparent);
+  background: radial-gradient(closest-side, rgba(127, 178, 255, 0.07), transparent);
 }
 .stage-canvas { width: 100%; height: 100%; display: block; }
 .stage-count {
@@ -1083,7 +1083,7 @@ dl, dd, figure { margin: 0; }
   color: var(--muted);
 }
 .has-stage .chapter { transition: opacity 0.5s var(--ease-out), border-color 0.5s; opacity: 0.38; }
-.has-stage .chapter.is-active { opacity: 1; border-color: rgba(125, 211, 174, 0.35); }
+.has-stage .chapter.is-active { opacity: 1; border-color: rgba(127, 178, 255, 0.35); }
 @media (min-width: 900px) {
   .chapters { padding-top: 144px; }
   .chapters-body {
@@ -1119,16 +1119,16 @@ dl, dd, figure { margin: 0; }
 }
 
 /* Paper band: the Security section flips to dark ink on light, for contrast,
-   on a faint grid like an engineering pad. The mint accent is too pale for a
-   light ground, so it is swapped for a deep green that keeps AA contrast. */
+   on a faint grid like an engineering pad. The light-blue accent is too pale for a
+   light ground, so it is swapped for royal blue, which keeps AA contrast. */
 .band--paper {
-  --band-bg: #eaf0ec;
-  --text: #0d1512;
-  --text-2: #22302b;
-  --muted: #45524d;
-  --line: rgba(13, 21, 18, 0.12);
-  --line-strong: rgba(13, 21, 18, 0.24);
-  --accent: #0b6b47;
+  --band-bg: #eaf0fa;
+  --text: #0b1326;
+  --text-2: #1f2a44;
+  --muted: #44506a;
+  --line: rgba(11, 19, 38, 0.12);
+  --line-strong: rgba(11, 19, 38, 0.24);
+  --accent: #1d4ed8;
   position: relative;
   isolation: isolate;
   color: var(--text);
@@ -1140,17 +1140,17 @@ dl, dd, figure { margin: 0; }
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(13, 21, 18, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(13, 21, 18, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(11, 19, 38, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 19, 38, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: center top;
 }
-.band--paper ::selection { background: var(--text); color: #eaf0ec; }
+.band--paper ::selection { background: var(--text); color: #eaf0fa; }
 .band--paper :focus-visible { outline-color: var(--text); }
 .band--paper .section-intro { color: var(--muted); }
 .band--paper .practice-icon--key { background: rgba(160, 110, 10, 0.14); color: #7a5300; }
 .band--paper .practice-icon--flag { background: rgba(59, 110, 245, 0.14); color: #2148b8; }
-.band--paper .practice-icon--window { background: rgba(11, 107, 71, 0.13); color: var(--accent); }
+.band--paper .practice-icon--window { background: rgba(29, 78, 216, 0.13); color: var(--accent); }
 .band--paper .year { color: var(--muted); }
 .band--paper .record-list,
 .band--paper .record-list li { border-color: var(--line-strong); }
@@ -1159,15 +1159,15 @@ dl, dd, figure { margin: 0; }
 .terminal {
   --t-text: #e6e8eb;
   --t-muted: #9aa3ad;
-  --t-accent: #7dd3ae;
+  --t-accent: #7fb2ff;
   padding: 0;
   overflow: hidden;
   background: #0c0f13;
   border: 1px solid #0c0f13;
   color: var(--t-text);
-  box-shadow: 0 30px 60px -30px rgba(13, 21, 18, 0.55), 0 12px 24px -16px rgba(13, 21, 18, 0.4);
+  box-shadow: 0 30px 60px -30px rgba(11, 19, 38, 0.55), 0 12px 24px -16px rgba(11, 19, 38, 0.4);
 }
-.terminal ::selection { background: var(--t-accent); color: #0b1512; }
+.terminal ::selection { background: var(--t-accent); color: #08132b; }
 .terminal-bar {
   display: flex;
   align-items: center;
@@ -1200,7 +1200,7 @@ dl, dd, figure { margin: 0; }
 .terminal h3 { margin-top: 14px; color: var(--t-text); }
 .terminal li { border-top-color: rgba(255, 255, 255, 0.09); }
 .terminal li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
-.terminal .mark { background: rgba(125, 211, 174, 0.16); color: var(--t-accent); }
+.terminal .mark { background: rgba(127, 178, 255, 0.16); color: var(--t-accent); }
 .terminal .status { color: var(--t-accent); text-transform: uppercase; letter-spacing: 0.06em; }
 .terminal-end { margin-top: 14px; }
 
@@ -1253,12 +1253,14 @@ dl, dd, figure { margin: 0; }
    the reveal. On touch screens it reveals as the card crosses mid-screen. */
 .preview {
   position: absolute;
-  left: 9%;
-  right: 9%;
-  top: 13%;
+  left: 50%;
+  top: 8%;
+  height: 80%;
+  aspect-ratio: 560 / 372;
+  translate: -50% 0;
   z-index: 1;
   overflow: hidden;
-  border-radius: 10px 10px 0 0;
+  border-radius: 10px;
   background: #0c0f13;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--poster-ink) 22%, transparent), 0 30px 60px -20px rgba(0, 0, 0, 0.7);
   opacity: 0;
@@ -1271,7 +1273,7 @@ dl, dd, figure { margin: 0; }
     opacity 0.25s var(--ease-out);
   pointer-events: none;
 }
-.preview img { width: 100%; height: auto; }
+.preview img { width: 100%; height: calc(100% - 22px); object-fit: cover; object-position: top; }
 .preview-bar {
   display: flex;
   align-items: center;
@@ -1304,8 +1306,8 @@ dl, dd, figure { margin: 0; }
   right: 0;
   top: 100%;
   height: 2px;
-  background: #7dd3ae;
-  box-shadow: 0 0 12px 3px rgba(125, 211, 174, 0.75);
+  background: #7fb2ff;
+  box-shadow: 0 0 12px 3px rgba(127, 178, 255, 0.75);
   transition: top 0.7s var(--ease-out), opacity 0.3s 0.55s;
 }
 .poster-logo,
@@ -1327,7 +1329,7 @@ dl, dd, figure { margin: 0; }
 .poster-url,
 .poster-arrow { z-index: 2; }
 .poster-url { padding: 2px 6px; margin-left: -6px; border-radius: 5px; background: color-mix(in srgb, var(--poster-bg) 80%, transparent); }
-.project--wide .preview { left: 12%; right: 12%; top: 16%; }
+.project--wide .preview { top: 50%; height: auto; width: 84%; translate: -50% -50%; }
 @media (hover: none) {
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -1387,7 +1389,7 @@ dl, dd, figure { margin: 0; }
   display: grid;
   gap: 4px;
   padding: 18px 18px 16px;
-  --c: rgba(125, 211, 174, 0.55);
+  --c: rgba(127, 178, 255, 0.55);
   --l: 12px;
   background:
     linear-gradient(var(--c), var(--c)) left top / var(--l) 1.5px,

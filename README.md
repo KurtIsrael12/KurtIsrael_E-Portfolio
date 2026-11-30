@@ -26,7 +26,7 @@ Four steps (Build, Harden, Break, Keep it private) scroll past a sticky stage wh
 
 ## Contrast
 
-The page is dark except two light bands: Security, on a faint engineering-pad grid with dark ink (the mint accent is swapped for a deep green there to keep AA contrast), and the mint Contact band. The findings ledger sits on the Security band as a dark terminal window.
+The page is dark except two light bands: Security, on a faint engineering-pad grid with dark ink (the light-blue accent is swapped for royal blue there to keep AA contrast), and the light-blue Contact band. The findings ledger sits on the Security band as a dark terminal window.
 
 ## Live previews
 

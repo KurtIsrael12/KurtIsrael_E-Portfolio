@@ -200,7 +200,7 @@
       const alpha = Math.max(0.12, Math.min(1, 0.95 - z2 * 0.9));
       ctx.fillStyle = tone[i]
         ? `rgba(242, 193, 78, ${alpha.toFixed(2)})`
-        : `rgba(125, 211, 174, ${(alpha * 0.85).toFixed(2)})`;
+        : `rgba(127, 178, 255, ${(alpha * 0.85).toFixed(2)})`;
       ctx.fillRect(ox + x1 * scale * p, oy + y2 * scale * p, size, size);
     }
     ctx.globalCompositeOperation = 'source-over';
