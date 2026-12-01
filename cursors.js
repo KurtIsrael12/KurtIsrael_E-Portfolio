@@ -2,8 +2,8 @@
 // page as you scroll. Each block starts as a grey wireframe placeholder;
 // a free cursor flies to its top-left corner and drags a selection box
 // to the bottom-right, revealing the real content behind it and showing the
-// block's name and size ("li.project  532 × 755"), then moves on to the next
-// job. They ignore your mouse; they only follow the work.
+// block's name and size ("li.project  532 × 755"), then fades out. A cursor
+// is only on screen while it is building something; they ignore your mouse.
 //
 // Everything is drawn on one fixed canvas with pointer-events off, so the
 // page underneath is untouched. Without JavaScript, or with reduced motion,
@@ -81,8 +81,8 @@
     vy: 0,
     job: null,
     phase: 'idle', // idle -> travel -> drag -> hold -> idle
+    alpha: 0,      // only visible while working
     t0: 0,
-    home: [0.08 + Math.random() * 0.84, 0.25 + Math.random() * 0.6],
   }));
 
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -105,6 +105,13 @@
       });
       const agent = free.splice(best, 1)[0];
       const job = jobs.get(el);
+      if (agent.alpha < 0.05) {
+        // hidden: appear just outside the block's corner and fly in
+        agent.x = r.left - 30 - Math.random() * 40;
+        agent.y = r.top - 20 - Math.random() * 30;
+        agent.vx = 0;
+        agent.vy = 0;
+      }
       agent.job = el;
       agent.phase = 'travel';
       agent.t0 = now;
@@ -242,11 +249,11 @@
           job.agent = null;
           c.job = null;
           c.phase = 'idle';
-          c.home = [0.08 + Math.random() * 0.84, 0.25 + Math.random() * 0.6];
         }
       } else {
-        tx = c.home[0] * w; ty = c.home[1] * h; // drift to a resting spot and wait
+        tx = c.x + 18; ty = c.y + 10; // drift off a little while fading out
       }
+      c.alpha = c.phase === 'idle' ? Math.max(0, c.alpha - 0.07) : Math.min(1, c.alpha + 0.12);
       if (c.phase === 'drag' || c.phase === 'hold') {
         c.x = tx; c.y = ty; c.vx = 0; c.vy = 0;
       } else {
@@ -254,8 +261,12 @@
         c.vy = (c.vy + (ty - c.y) * 0.07) * 0.78;
         c.x += c.vx; c.y += c.vy;
       }
-      if (c.phase !== 'idle' || Math.abs(c.vx) + Math.abs(c.vy) > 0.15) busy = true;
-      drawCursor(c.x, c.y, c.colour);
+      if (c.phase !== 'idle' || c.alpha > 0) busy = true;
+      if (c.alpha > 0.01) {
+        ctx.globalAlpha = c.alpha;
+        drawCursor(c.x, c.y, c.colour);
+        ctx.globalAlpha = 1;
+      }
     });
 
     quiet = busy ? 0 : quiet + 1;
