@@ -8,7 +8,7 @@
 // Everything is drawn on one fixed canvas with pointer-events off, so the
 // page underneath is untouched. Without JavaScript, or with reduced motion,
 // there are no placeholders and nothing is hidden. A placeholder that waits
-// more than a few seconds for a cursor fades away on its own, so content is
+// more than about a second for a cursor fades away on its own, so content is
 // never held back for long.
 
 (() => {
@@ -20,11 +20,11 @@
     '.project', '.ledger', '.practice-item', '.record-list li', '.shot',
     '.timeline > li', '.pick', '.player-slot', '.ctf', '.contact h2',
   ].join(',');
-  const COLOURS = ['#7fb2ff', '#f2c14e', '#ff6b8b', '#b48cff', '#ff9f43', '#5b9dff', '#f5f7fa', '#ffd36e', '#ff8fb1', '#8fb8ff'];
+  const COLOURS = ['#7fb2ff', '#f2c14e', '#ff6b8b', '#b48cff', '#ff9f43', '#5b9dff', '#f5f7fa', '#ffd36e', '#ff8fb1', '#8fb8ff', '#f2c14e', '#b48cff', '#ff6b8b', '#7fb2ff', '#ff9f43', '#ffd36e'];
   const SELECT = '#4d8dff';
-  const BUILD_MS = 900;   // corner-to-corner drag
-  const HOLD_MS = 450;    // box stays up with its size label
-  const GIVE_UP_MS = 4000;
+  const BUILD_MS = 520;   // corner-to-corner drag
+  const HOLD_MS = 260;    // box stays up with its size label
+  const GIVE_UP_MS = 1200;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'cursor-swarm';
@@ -107,8 +107,8 @@
       const job = jobs.get(el);
       if (agent.alpha < 0.05) {
         // hidden: appear just outside the block's corner and fly in
-        agent.x = r.left - 30 - Math.random() * 40;
-        agent.y = r.top - 20 - Math.random() * 30;
+        agent.x = r.left - 6;
+        agent.y = r.top - 6;
         agent.vx = 0;
         agent.vy = 0;
       }
@@ -211,7 +211,7 @@
       if (job.state === 'done' || !job.visible) return;
       const r = el.getBoundingClientRect();
       if (job.state === 'pending' && job.since && now - job.since > GIVE_UP_MS) {
-        job.fade = Math.max(0, job.fade - 0.06); // nobody came: fade in on its own
+        job.fade = Math.max(0, job.fade - 0.12); // nobody came: fade in on its own
         if (job.fade === 0) { job.state = 'done'; return; }
       }
       let rx = r.left;
@@ -236,7 +236,7 @@
       const r = c.job ? c.job.getBoundingClientRect() : null;
       if (c.phase === 'travel') {
         tx = r.left; ty = r.top;
-        if (Math.hypot(c.x - tx, c.y - ty) < 8 || now - c.t0 > 1100) { c.phase = 'drag'; c.t0 = now; }
+        if (Math.hypot(c.x - tx, c.y - ty) < 12 || now - c.t0 > 350) { c.phase = 'drag'; c.t0 = now; }
       } else if (c.phase === 'drag') {
         const p = ease(Math.min(1, (now - c.t0) / BUILD_MS));
         tx = r.left + r.width * p; ty = r.top + r.height * p;
@@ -257,8 +257,8 @@
       if (c.phase === 'drag' || c.phase === 'hold') {
         c.x = tx; c.y = ty; c.vx = 0; c.vy = 0;
       } else {
-        c.vx = (c.vx + (tx - c.x) * 0.07) * 0.78;
-        c.vy = (c.vy + (ty - c.y) * 0.07) * 0.78;
+        c.vx = (c.vx + (tx - c.x) * 0.14) * 0.7;
+        c.vy = (c.vy + (ty - c.y) * 0.14) * 0.7;
         c.x += c.vx; c.y += c.vy;
       }
       if (c.phase !== 'idle' || c.alpha > 0) busy = true;
