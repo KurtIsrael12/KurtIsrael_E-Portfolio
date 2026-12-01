@@ -1,31 +1,46 @@
-// Cursor swarm: a crew of small coloured cursors trails the pointer like
-// collaborators in a design tool. Hover a card, button or heading and they
-// fly to its edges while a selection box with corner handles and its live
-// size ("482 × 160") snaps around it. Desktop pointers only; switched off
-// for reduced motion. One canvas, pointer-events none, and the loop sleeps
-// once everything has settled.
+// Builder cursors: a crew of small coloured cursors that appear to make the
+// page as you scroll. Each block starts as a grey wireframe placeholder;
+// a free cursor flies to its top-left corner and drags a selection box
+// to the bottom-right, revealing the real content behind it and showing the
+// block's name and size ("li.project  532 × 755"), then moves on to the next
+// job. They ignore your mouse; they only follow the work.
+//
+// Everything is drawn on one fixed canvas with pointer-events off, so the
+// page underneath is untouched. Without JavaScript, or with reduced motion,
+// there are no placeholders and nothing is hidden. A placeholder that waits
+// more than a few seconds for a cursor fades away on its own, so content is
+// never held back for long.
 
 (() => {
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!fine.matches || reduced.matches) return;
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
 
   const TARGETS = [
-    '.project', '.tile', '.btn', '.pick', '.chapter', '.stats li',
-    '.terminal', '.practice li', '.award', '.section h2', '.hero-name',
-    '.hero-portrait', '.ctf', '.coupon', '.record-list li',
+    '.tray', '.stats li', '.chapters-head h2', '.section > h2', '.section-intro',
+    '.project', '.ledger', '.practice-item', '.record-list li', '.shot',
+    '.timeline > li', '.pick', '.player-slot', '.ctf', '.contact h2',
   ].join(',');
   const COLOURS = ['#7fb2ff', '#f2c14e', '#ff6b8b', '#b48cff', '#ff9f43', '#5b9dff', '#f5f7fa', '#ffd36e', '#ff8fb1', '#8fb8ff'];
   const SELECT = '#4d8dff';
+  const BUILD_MS = 900;   // corner-to-corner drag
+  const HOLD_MS = 450;    // box stays up with its size label
+  const GIVE_UP_MS = 4000;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'cursor-swarm';
   canvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
+  const header = document.querySelector('.site-header');
 
-  let w = 0;
-  let h = 0;
+  let w = window.innerWidth;
+  let h = window.innerHeight;
+  let raf = 0;
+  let quiet = 0;
+  function wake() {
+    quiet = 0;
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = window.innerWidth;
@@ -36,56 +51,69 @@
     wake();
   };
 
-  const mouse = { x: -200, y: -200, inside: false };
-  let lastMove = 0;
-  const crew = COLOURS.map((colour, i) => ({
-    colour,
-    x: -100 - i * 20,
-    y: -100,
-    vx: 0,
-    vy: 0,
-    angle: (i / COLOURS.length) * Math.PI * 2,
-    radius: 26 + (i % 4) * 12,
-    speed: 0.05 + (i % 3) * 0.012,
-    jitter: Math.random() * 1000,
+  // ---- jobs: one per block ----
+  const jobs = new Map();
+  const els = Array.from(document.querySelectorAll(TARGETS));
+  els.forEach((el) => jobs.set(el, {
+    state: 'pending', visible: false, since: 0, agent: null, fade: 1,
+    light: Boolean(el.closest('.band--paper, .band--sky')),
+    name: `${el.tagName.toLowerCase()}${el.classList[0] ? `.${el.classList[0]}` : ''}`,
   }));
 
-  // The selection box glides between targets.
-  let target = null;
-  const box = { x: 0, y: 0, w: 0, h: 0, a: 0 };
-  const label = (el) => {
-    const cls = [...el.classList].find((c) => !c.startsWith('is-')) || '';
-    return `${el.tagName.toLowerCase()}${cls ? `.${cls}` : ''}`;
-  };
-
-  document.addEventListener('pointermove', (event) => {
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-    mouse.inside = true;
-    lastMove = performance.now();
+  const io = new IntersectionObserver((entries) => {
+    const now = performance.now();
+    entries.forEach((entry) => {
+      const job = jobs.get(entry.target);
+      if (!job) return;
+      job.visible = entry.isIntersecting;
+      if (job.visible && job.state === 'pending' && !job.since) job.since = now;
+    });
     wake();
-  }, { passive: true });
-  document.addEventListener('pointerover', (event) => {
-    const el = event.target instanceof Element ? event.target.closest(TARGETS) : null;
-    if (el !== target) { target = el; wake(); }
   });
-  document.documentElement.addEventListener('pointerleave', () => { mouse.inside = false; target = null; wake(); });
-  window.addEventListener('scroll', wake, { passive: true });
-  window.addEventListener('resize', resize);
+  els.forEach((el) => io.observe(el));
 
-  // A cursor's spot on the selected element: spread around its outline.
-  const perimeterPoint = (r, t) => {
-    const p = 2 * (r.width + r.height);
-    let d = t * p;
-    if (d < r.width) return [r.left + d, r.top];
-    d -= r.width;
-    if (d < r.height) return [r.right, r.top + d];
-    d -= r.height;
-    if (d < r.width) return [r.right - d, r.bottom];
-    d -= r.width;
-    return [r.left, r.bottom - d];
-  };
+  // ---- the crew ----
+  const crew = COLOURS.map((colour, i) => ({
+    colour,
+    x: (0.1 + 0.8 * (i / COLOURS.length)) * w,
+    y: h * (0.3 + 0.4 * Math.random()),
+    vx: 0,
+    vy: 0,
+    job: null,
+    phase: 'idle', // idle -> travel -> drag -> hold -> idle
+    t0: 0,
+    home: [0.08 + Math.random() * 0.84, 0.25 + Math.random() * 0.6],
+  }));
 
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+  function assign(now) {
+    const free = crew.filter((c) => c.phase === 'idle');
+    if (!free.length) return;
+    const waiting = [];
+    jobs.forEach((job, el) => {
+      if (job.state === 'pending' && job.visible && job.fade === 1) waiting.push([el, el.getBoundingClientRect()]);
+    });
+    waiting.sort((a, b) => a[1].top - b[1].top || a[1].left - b[1].left); // reading order
+    waiting.forEach(([el, r]) => {
+      if (!free.length) return;
+      let best = 0;
+      let bestD = Infinity;
+      free.forEach((c, i) => {
+        const d = (c.x - r.left) ** 2 + (c.y - r.top) ** 2;
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      const agent = free.splice(best, 1)[0];
+      const job = jobs.get(el);
+      agent.job = el;
+      agent.phase = 'travel';
+      agent.t0 = now;
+      job.agent = agent;
+      job.state = 'claimed';
+    });
+  }
+
+  // ---- drawing ----
   const drawCursor = (x, y, colour) => {
     ctx.save();
     ctx.translate(x, y);
@@ -106,23 +134,43 @@
     ctx.restore();
   };
 
-  const drawSelection = (rect) => {
-    const { x, y } = box;
-    const bw = box.w;
-    const bh = box.h;
-    ctx.globalAlpha = box.a;
+  // Covers the part of a block that is not built yet. The built part grows
+  // from the top-left corner to (rx, ry).
+  const drawPlaceholder = (r, job, rx, ry) => {
+    ctx.globalAlpha = job.fade;
+    ctx.fillStyle = job.light ? 'rgb(214, 222, 236)' : 'rgb(24, 28, 35)';
+    if (rx <= r.left && ry <= r.top) {
+      ctx.beginPath();
+      ctx.roundRect(r.left, r.top, r.width, r.height, 10);
+      ctx.fill();
+      ctx.strokeStyle = job.light ? 'rgba(11, 19, 38, 0.18)' : 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([5, 5]);
+      ctx.strokeRect(r.left + 0.5, r.top + 0.5, r.width - 1, r.height - 1);
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(r.left, r.top); ctx.lineTo(r.right, r.bottom);
+      ctx.moveTo(r.right, r.top); ctx.lineTo(r.left, r.bottom);
+      ctx.stroke();
+    } else {
+      ctx.fillRect(rx, r.top, r.right - rx, r.height);
+      ctx.fillRect(r.left, ry, rx - r.left, r.bottom - ry);
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const drawSelection = (x, y, bw, bh, name, alpha) => {
+    ctx.globalAlpha = alpha;
     ctx.strokeStyle = SELECT;
     ctx.lineWidth = 1.5;
     ctx.strokeRect(x, y, bw, bh);
-    // corner handles
     ctx.fillStyle = '#ffffff';
     [[x, y], [x + bw, y], [x, y + bh], [x + bw, y + bh]].forEach(([hx, hy]) => {
       ctx.fillRect(hx - 3.5, hy - 3.5, 7, 7);
       ctx.strokeRect(hx - 3.5, hy - 3.5, 7, 7);
     });
-    // size chip, centred under the box
     ctx.font = '600 11px "JetBrains Mono", ui-monospace, monospace';
-    const size = `${Math.round(rect.width)} × ${Math.round(rect.height)}`;
+    const size = `${Math.round(bw)} × ${Math.round(bh)}`;
     const tw = ctx.measureText(size).width + 12;
     const cx = Math.min(Math.max(x + bw / 2 - tw / 2, 4), w - tw - 4);
     const cy = Math.min(y + bh + 8, h - 24);
@@ -132,77 +180,89 @@
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.fillText(size, cx + 6, cy + 13);
-    // element name above the top-left corner, like a frame label
     ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace';
     ctx.fillStyle = SELECT;
-    ctx.fillText(label(target || document.body), x, Math.max(y - 7, 12));
+    ctx.fillText(name, x, y - 7);
     ctx.globalAlpha = 1;
   };
 
-  let raf = 0;
-  let idleFrames = 0;
-  function wake() {
-    idleFrames = 0;
-    if (!raf) raf = requestAnimationFrame(frame);
-  }
-
+  // ---- loop ----
   function frame(now) {
     raf = 0;
-    const rect = target ? target.getBoundingClientRect() : null;
-    const visibleRect = rect && rect.bottom > 0 && rect.top < h && rect.width > 0;
+    assign(now);
+    const top = header ? header.getBoundingClientRect().bottom : 0;
+    let busy = false;
 
-    // selection box eases toward the target's rectangle
-    if (visibleRect) {
-      if (box.a < 0.05) { box.x = rect.left; box.y = rect.top; box.w = rect.width; box.h = rect.height; }
-      box.x += (rect.left - box.x) * 0.25;
-      box.y += (rect.top - box.y) * 0.25;
-      box.w += (rect.width - box.w) * 0.25;
-      box.h += (rect.height - box.h) * 0.25;
-      box.a += (1 - box.a) * 0.2;
-    } else {
-      box.a += (0 - box.a) * 0.2;
-    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, top, w, h - top);
+    ctx.clip();
 
-    const active = now - lastMove < 2000;
-    let moving = 0;
+    const selections = [];
+    jobs.forEach((job, el) => {
+      if (job.state === 'done' || !job.visible) return;
+      const r = el.getBoundingClientRect();
+      if (job.state === 'pending' && job.since && now - job.since > GIVE_UP_MS) {
+        job.fade = Math.max(0, job.fade - 0.06); // nobody came: fade in on its own
+        if (job.fade === 0) { job.state = 'done'; return; }
+      }
+      let rx = r.left;
+      let ry = r.top;
+      const a = job.agent;
+      if (a && (a.phase === 'drag' || a.phase === 'hold')) {
+        const p = a.phase === 'hold' ? 1 : ease(Math.min(1, (now - a.t0) / BUILD_MS));
+        rx = r.left + r.width * p;
+        ry = r.top + r.height * p;
+        const alpha = a.phase === 'hold' ? Math.max(0, 1 - (now - a.t0) / HOLD_MS) : 1;
+        selections.push([r.left, r.top, rx - r.left, ry - r.top, job.name, alpha]);
+      }
+      if (!(a && a.phase === 'hold')) drawPlaceholder(r, job, rx, ry);
+      busy = true;
+    });
+    selections.forEach((s) => drawSelection(...s));
+    ctx.restore();
+
     crew.forEach((c, i) => {
       let tx;
       let ty;
-      if (visibleRect) {
-        // spread out along the outline and fidget there, as if working on it
-        const t = (i + 0.5) / crew.length;
-        [tx, ty] = perimeterPoint(rect, t);
-        if (active) {
-          tx += Math.sin(now / 260 + c.jitter) * 3;
-          ty += Math.cos(now / 310 + c.jitter) * 3;
+      const r = c.job ? c.job.getBoundingClientRect() : null;
+      if (c.phase === 'travel') {
+        tx = r.left; ty = r.top;
+        if (Math.hypot(c.x - tx, c.y - ty) < 8 || now - c.t0 > 1100) { c.phase = 'drag'; c.t0 = now; }
+      } else if (c.phase === 'drag') {
+        const p = ease(Math.min(1, (now - c.t0) / BUILD_MS));
+        tx = r.left + r.width * p; ty = r.top + r.height * p;
+        if (p >= 1) { c.phase = 'hold'; c.t0 = now; }
+      } else if (c.phase === 'hold') {
+        tx = r.right; ty = r.bottom;
+        if (now - c.t0 > HOLD_MS) {
+          const job = jobs.get(c.job);
+          job.state = 'done';
+          job.agent = null;
+          c.job = null;
+          c.phase = 'idle';
+          c.home = [0.08 + Math.random() * 0.84, 0.25 + Math.random() * 0.6];
         }
-      } else if (mouse.inside) {
-        if (active) c.angle += 0.004 + (i % 3) * 0.002;
-        tx = mouse.x + Math.cos(c.angle) * c.radius + 8;
-        ty = mouse.y + Math.sin(c.angle) * c.radius + 10;
       } else {
-        tx = -60;
-        ty = h + 60;
+        tx = c.home[0] * w; ty = c.home[1] * h; // drift to a resting spot and wait
       }
-      const ax = (tx - c.x) * c.speed;
-      const ay = (ty - c.y) * c.speed;
-      c.vx = (c.vx + ax) * 0.78;
-      c.vy = (c.vy + ay) * 0.78;
-      c.x += c.vx;
-      c.y += c.vy;
-      moving += Math.abs(c.vx) + Math.abs(c.vy);
+      if (c.phase === 'drag' || c.phase === 'hold') {
+        c.x = tx; c.y = ty; c.vx = 0; c.vy = 0;
+      } else {
+        c.vx = (c.vx + (tx - c.x) * 0.07) * 0.78;
+        c.vy = (c.vy + (ty - c.y) * 0.07) * 0.78;
+        c.x += c.vx; c.y += c.vy;
+      }
+      if (c.phase !== 'idle' || Math.abs(c.vx) + Math.abs(c.vy) > 0.15) busy = true;
+      drawCursor(c.x, c.y, c.colour);
     });
 
-    ctx.clearRect(0, 0, w, h);
-    if (box.a > 0.02 && (visibleRect || box.w)) drawSelection(rect || { width: box.w, height: box.h });
-    crew.forEach((c) => drawCursor(c.x, c.y, c.colour));
-
-    // keep running while anything moves, the pointer orbits, or a box is up
-    const busy = moving > 0.3 || (box.a > 0.02 && box.a < 0.98) || active;
-    idleFrames = busy ? 0 : idleFrames + 1;
-    if (idleFrames < 30) raf = requestAnimationFrame(frame);
-    // asleep: the last frame stays drawn until the pointer moves again
+    quiet = busy ? 0 : quiet + 1;
+    if (quiet < 20) raf = requestAnimationFrame(frame);
   }
 
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('resize', resize);
   resize();
 })();

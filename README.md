@@ -32,9 +32,9 @@ The page is dark except two light bands: Security, on a faint engineering-pad gr
 
 `assets/kurt-portrait.webp` is a cut-out (background removed, bottom faded into the page) shown large on the right, with the name set over it and a thin HUD ring behind. On phones it sits below the intro.
 
-## Cursor swarm (cursors.js)
+## Builder cursors (cursors.js)
 
-On a desktop pointer, ten small coloured cursors trail the mouse like collaborators in a design tool. Hover a card, button or heading and they fly to its edges while a selection box with corner handles, the element's name and its live size snaps around it. One fixed canvas with pointer-events off; it sleeps two seconds after the mouse stops, and it is off for touch screens and reduced motion.
+Ten small coloured cursors appear to build the page as you scroll. Blocks (the sites tray, stats, section titles, project cards, the terminal, timeline entries, photos and so on) start as grey wireframe placeholders; a free cursor flies to a block's top-left corner and drags a selection box to the bottom-right, revealing the content behind it with the block's name and size, then moves on. They ignore the mouse. Everything is drawn on one fixed canvas with pointer-events off; the page itself is never hidden or changed, a placeholder that waits over 4 seconds fades on its own, and the whole thing is off with reduced motion. To add or remove blocks, edit `TARGETS` in `cursors.js`.
 
 ## Live previews
 
