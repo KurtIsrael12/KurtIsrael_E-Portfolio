@@ -290,20 +290,56 @@ dl, dd, figure { margin: 0; }
   display: grid;
   gap: 48px;
 }
-.hero-photo {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
-  margin: 5px 0 24px 5px;
+/* Big portrait on the right, cut out, with the name layered over it.
+   A thin HUD ring sits behind; the photo fades into the page at the bottom. */
+.hero { grid-template-areas: "text" "portrait" "wall"; }
+.hero-text { grid-area: text; position: relative; z-index: 2; }
+.hero-portrait {
+  grid-area: portrait;
+  position: relative;
+  justify-self: end;
+  width: min(86%, 420px);
+  margin-top: -24px;
 }
+.hero-portrait img { position: relative; width: 100%; height: auto; }
+.portrait-ring {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 92%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 178, 255, 0.28);
+  background:
+    radial-gradient(closest-side, rgba(59, 110, 245, 0.28), rgba(59, 110, 245, 0.06) 70%, transparent 71%),
+    repeating-conic-gradient(rgba(127, 178, 255, 0.35) 0 0.6deg, transparent 0.6deg 6deg);
+  -webkit-mask: radial-gradient(closest-side, #000 calc(100% - 14px), transparent calc(100% - 13px), #000 calc(100% - 12px));
+  mask: radial-gradient(closest-side, #000 calc(100% - 14px), transparent calc(100% - 13px), #000 calc(100% - 12px));
+}
+.portrait-tag {
+  position: absolute;
+  right: 0;
+  bottom: 14%;
+  z-index: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: rgba(15, 17, 21, 0.78);
+  backdrop-filter: blur(6px);
+  font: 0.75rem/1.2 var(--mono);
+  color: var(--text);
+}
+.portrait-tag span { color: var(--muted); }
+.portrait-tag span:first-child { color: var(--accent); }
+.hero .wall { grid-area: wall; }
 .hero-name {
-  font-size: clamp(2.6rem, 12vw, 4.5rem);
-  font-weight: 750;
-  font-stretch: 118%;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.5rem, 12.5vw, 4.5rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 .hero-name .line {
   display: block;
@@ -427,16 +463,31 @@ dl, dd, figure { margin: 0; }
 
 @media (min-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) 400px;
-    align-items: center;
-    gap: 72px;
-    padding-top: 88px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: 0;
+    row-gap: 72px;
+    padding-top: 72px;
   }
-  .hero-name { font-size: clamp(2.6rem, 6.2vw, 4.75rem); }
-  .hero-photo { width: 88px; height: 88px; }
+  .hero-text { grid-column: 1 / -1; grid-row: 1; padding-bottom: 48px; }
+  .hero-portrait { grid-column: 2; grid-row: 1; }
+  .hero .wall { grid-column: 1 / -1; grid-row: 2; }
+  .hero-name {
+    font-size: clamp(3.25rem, 6.4vw, 6.25rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 2px 30px rgba(15, 17, 21, 0.55);
+  }
+  .hero-text > :not(.hero-name):not(.kicker) { max-width: 520px; }
+  .hero-portrait { width: 100%; max-width: 500px; margin: 0; justify-self: end; }
+  .portrait-tag { right: 4%; }
   .wall { max-width: none; margin: 0; }
-  .tray { padding: 24px 20px 26px; }
-  .tiles { gap: 22px 12px; }
+  .tray { padding: 24px 24px 26px; }
+  .tiles { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 22px 14px; }
 }
 
 /* Sections and full-width colour bands */
@@ -1586,6 +1637,16 @@ dl, dd, figure { margin: 0; }
   pointer-events: none;
 }
 
+/* Cursor swarm canvas (cursors.js). */
+.cursor-swarm {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* Motion.
    On load: the name rises out of its line, the coloured sheets fan out from
    behind the tray and the tiles land in order.
@@ -1597,7 +1658,7 @@ dl, dd, figure { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-name .line > span { animation: rise 0.9s var(--ease-out) both; }
   .hero-name .line:nth-child(2) > span { animation-delay: 70ms; }
-  .hero-photo { animation: settle 0.7s var(--ease-out) both; }
+  .hero-portrait { animation: settle 0.9s var(--ease-out) 120ms both; }
   .role-tags { animation: settle 0.7s var(--ease-out) 180ms both; }
   .lede { animation: settle 0.7s var(--ease-out) 240ms both; }
   .hero-facts { animation: settle 0.7s var(--ease-out) 300ms both; }

@@ -28,6 +28,14 @@ Four steps (Build, Harden, Break, Keep it private) scroll past a sticky stage wh
 
 The page is dark except two light bands: Security, on a faint engineering-pad grid with dark ink (the light-blue accent is swapped for royal blue there to keep AA contrast), and the light-blue Contact band. The findings ledger sits on the Security band as a dark terminal window.
 
+## Hero portrait
+
+`assets/kurt-portrait.webp` is a cut-out (background removed, bottom faded into the page) shown large on the right, with the name set over it and a thin HUD ring behind. On phones it sits below the intro.
+
+## Cursor swarm (cursors.js)
+
+On a desktop pointer, ten small coloured cursors trail the mouse like collaborators in a design tool. Hover a card, button or heading and they fly to its edges while a selection box with corner handles, the element's name and its live size snaps around it. One fixed canvas with pointer-events off; it sleeps two seconds after the mouse stops, and it is off for touch screens and reduced motion.
+
 ## Live previews
 
 Hovering (or focusing) a project poster scans a small browser window up into view showing the site's real front page, with a glowing line riding the edge of the reveal. On touch screens the window reveals as the card crosses the middle of the screen, where scroll-driven animations are supported.
